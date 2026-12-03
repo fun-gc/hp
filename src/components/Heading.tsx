@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { delay as d, type Vars } from "@/lib/motion";
 import { navItems } from "@/lib/site";
 import { StageMotion } from "./Motion";
-import { Annot, ArrowLine, coordinates, DotGrid, StackPhoto, Tri, type PhotoName } from "./Poster";
+import { Annot, ArrowLine, StackPhoto, Tri, type PhotoName } from "./Poster";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 // 奥行き(globals.css の .depth)。写真と、その手前に浮かせる英字
@@ -93,7 +93,7 @@ export function SubHead({ children, note, id }: { children: ReactNode; note?: st
 /**
  * 各ページのいちばん上の見出し。トップのヒーローと同じ組み方の、背の低い 1 枚。
  * そのページの箱に寄った写真を左上に置き、箱の穴あきパネルに黄色いフィルムを貼って「いまここ」を示す。
- * 読み込むと、写真 → フィルム → ページ名 → 注記の順に出る(ヒーローと同じ動き)
+ * 読み込むと、写真 → フィルム → ページ名 → 注記の順に出る(ヒーローと同じ動き)。黄色いフィルムと黄色い札は、横から広げずにその場でフェードインする
  */
 export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
   const nav = navItems.findIndex((n) => n.en === en);
@@ -106,7 +106,7 @@ export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
       <StageMotion />
       <StackPhoto name={photo} sizes="(min-width: 1024px) 72vw, 125vw" eager className="page-photo depth a-build" style={BUILDING} />
       <svg className="page-photo tint depth a-build pointer-events-none" style={BUILDING} viewBox="0 0 100 62.5" aria-hidden="true">
-        <polygon className="a-film" style={d(650)} points={mod.film.map((p) => p.join(",")).join(" ")} fill="var(--color-fun-yellow)" />
+        <polygon className="a-fade" style={d(650)} points={mod.film.map((p) => p.join(",")).join(" ")} fill="var(--color-fun-yellow)" />
       </svg>
 
       <h1 className="poster-word page-word depth text-ink" style={WORD}>
@@ -116,7 +116,7 @@ export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
       </h1>
 
       <div className="page-copy">
-        <div className="a-wipe flex flex-wrap items-center gap-x-3 gap-y-1" style={d(500)} aria-hidden="true">
+        <div className="a-fade flex flex-wrap items-center gap-x-3 gap-y-1" style={d(500)} aria-hidden="true">
           <span className="hl whitespace-nowrap px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.2em]">
             No.{no} / {pad2(navItems.length)}
           </span>
@@ -128,12 +128,6 @@ export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
             {lead}
           </p>
         )}
-      </div>
-
-      {/* 右下の飾り(十分に広い画面だけ。狭いとページ名に重なる) */}
-      <div className="a-fade pointer-events-none absolute bottom-[2.2cqw] right-[3cqw] hidden items-center gap-4 text-ink xl:flex" style={d(1300)} aria-hidden="true">
-        <DotGrid cols={7} rows={3} gap={7} className="opacity-70" />
-        <Annot className="text-muted">{coordinates}</Annot>
       </div>
     </header>
   );

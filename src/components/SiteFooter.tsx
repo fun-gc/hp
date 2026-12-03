@@ -3,19 +3,10 @@ import { todayInJapan } from "@/lib/date";
 import { navItems, site } from "@/lib/site";
 import { moduleOf } from "./Heading";
 import { LogoMark } from "./Logo";
-import { Annot, coordinates, hexName, Slashes, Tri } from "./Poster";
 
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-ink text-white">
-      {/* 下端で切れる大きな英字。ポスターの裁ち落としのように、画面からはみ出させる */}
-      <p
-        aria-hidden="true"
-        className="poster-word pointer-events-none absolute -bottom-[0.2em] right-[-0.03em] select-none whitespace-nowrap text-[clamp(6rem,23vw,21rem)] text-white/[0.07]"
-      >
-        Creators.
-      </p>
-
       <div className="wrap relative grid gap-12 py-14 lg:grid-cols-[1fr_auto]">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
@@ -33,15 +24,6 @@ export function SiteFooter() {
               {site.email}
             </a>
           </p>
-          <div className="flex items-center gap-4 pt-3 text-fun-yellow" aria-hidden="true">
-            <Tri className="size-4" />
-            <Slashes count={5} />
-            <Annot className="text-white/50">
-              {coordinates}
-              <br />
-              {hexName}
-            </Annot>
-          </div>
         </div>
 
         {/* メニュー。建物の箱の番号を添える */}

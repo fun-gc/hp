@@ -592,6 +592,7 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
    登場の動き(a-*)は CSS だけで、読み込むとすぐ始まる。順番は --d(ミリ秒)でずらす。
    登場の動きを付けるのは、写真のある見出し(トップのヒーローと各ページの見出し)と、夜の建物の明かりだけ。
    それより下の本文や一覧、夜の建物の中の文字には付けず、スクロールしたときには最初から出ているようにする(読むのを待たせない)。
+   黄色い面(フィルム)と黄色い札は、横から広げたり刷ったりせず、その場でフェードイン(a-fade)させるだけにする。
    カーソルを乗せたときやメニューを開いたときのように、操作に応えて返す動きは、どこで使ってもよい
    ================================================================ */
 
@@ -673,12 +674,6 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
     transform: translate(0.2em, 0.2em);
   }
 }
-/* 面に貼る黄色いフィルム。面の端から広げる */
-@keyframes a-film {
-  from {
-    transform: scaleX(0);
-  }
-}
 @keyframes a-turn {
   from {
     opacity: 0;
@@ -695,7 +690,6 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 .a-draw,
 .a-build,
 .a-drop,
-.a-film,
 .a-turn {
   animation-duration: 0.9s;
   animation-timing-function: var(--ease-poster);
@@ -743,12 +737,6 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 .a-drop::after {
   animation: a-register 1.3s var(--ease-poster) backwards;
   animation-delay: calc(var(--d, 0) * 1ms + 120ms);
-}
-.a-film {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation-name: a-film;
-  animation-duration: 0.7s;
 }
 .a-turn {
   animation-name: a-turn;
@@ -868,7 +856,6 @@ a:hover > .arrow-line {
   .a-build,
   .a-drop,
   .a-drop::after,
-  .a-film,
   .a-turn,
   .blink,
   .count::after {

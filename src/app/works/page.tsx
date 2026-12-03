@@ -18,12 +18,9 @@ export default function WorksPage() {
     <>
       <PageHeading en="WORKS" />
       <div className="wrap space-y-20 py-16 sm:py-20">
-        {[...groups.entries()].map(([event, items], g) => (
+        {[...groups.entries()].map(([event, items]) => (
           <section key={event}>
             <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-ink pb-3">
-              <span className="hl px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.2em]" aria-hidden="true">
-                SET {String(g + 1).padStart(2, "0")}
-              </span>
               <h2 className="text-2xl font-extrabold">{event}</h2>
               <Annot className="ml-auto text-muted">{String(items.length).padStart(2, "0")} WORKS</Annot>
             </div>

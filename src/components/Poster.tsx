@@ -97,8 +97,6 @@ export function FarShore({ className = "", style, night = false }: { className?:
 
 /** 公立はこだて未来大学のおおよその位置 */
 export const coordinates = `41°50'30"N 140°46'01"E`;
-/** "FUNGC" を ASCII コードで書いたもの。注記の飾りに使う */
-export const hexName = "0x46 0x55 0x4E 0x47 0x43";
 
 /** 等幅の小さな注記 */
 export function Annot({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
