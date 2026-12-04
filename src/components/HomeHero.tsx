@@ -135,10 +135,10 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
         preserveAspectRatio="xMinYMin slice"
         aria-hidden="true"
       >
-        <polygon className="a-film" style={d(950)} points={FACE.MEMBERS.map(desk).join(" ")} fill="var(--color-fun-yellow)" />
+        <polygon className="a-fade" style={d(950)} points={FACE.MEMBERS.map(desk).join(" ")} fill="var(--color-fun-yellow)" />
       </svg>
       <svg className="tint fade-m depth a-build pointer-events-none absolute left-0 top-0 w-full lg:hidden" style={BUILDING} viewBox="0 0 100 126.8" aria-hidden="true">
-        <polygon className="a-film" style={d(950)} points={FACE.MEMBERS.map(mob).join(" ")} fill="var(--color-fun-yellow)" />
+        <polygon className="a-fade" style={d(950)} points={FACE.MEMBERS.map(mob).join(" ")} fill="var(--color-fun-yellow)" />
       </svg>
 
       <ModuleLinks />
