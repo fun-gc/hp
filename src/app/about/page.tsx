@@ -51,7 +51,7 @@ export default function AboutPage() {
                   </p>
                 )}
                 {a.link && (
-                  <Link href={a.link.href} className="group inline-flex items-center gap-3 px-1 font-mono text-xs font-medium tracking-[0.2em] hover:bg-fun-yellow">
+                  <Link href={a.link.href} className="hit group relative inline-flex items-center gap-3 px-1 font-mono text-xs font-medium tracking-[0.2em] hover:bg-fun-yellow">
                     {a.link.label}
                     <ArrowLine length="2rem" />
                   </Link>
@@ -64,7 +64,7 @@ export default function AboutPage() {
 
         <section className="mt-20 grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <SubHead note="SINCE FUGU">FUGU → FUNGC</SubHead>
+            <SubHead>FUGU → FUNGC</SubHead>
             <p className="leading-relaxed text-muted">
               以前は「FUGU(FUN Game Unity)」という名前で活動し、Global Game Jam への参加や未来祭でのオンライン作品展示を行っていました。現在は FUNGC({site.fullName})として活動を続けています。
             </p>

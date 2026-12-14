@@ -18,7 +18,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
     // 背景は透かして後ろをぼかす。トップページでは、ヒーローの建物がこの下まで続いて見える
     <header className="sticky top-0 z-40 border-b border-ink/70 bg-paper/70 backdrop-blur-md">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="logo-spin flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href="/" className="logo-spin flex h-11 items-center gap-3" onClick={() => setOpen(false)}>
           <LogoMark className="size-8" />
           <span className="font-poster text-xl font-semibold tracking-[0.14em]">{site.name}</span>
           <span className="hidden border-l border-ink/40 pl-3 font-mono text-[10px] leading-tight tracking-wider text-muted xl:block" aria-hidden="true">
@@ -57,18 +57,18 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
         </nav>
 
         {/* 狭い画面でも、入部案内だけはメニューを開かずに押せるようにする */}
-        <Link href={JOIN} className="ml-auto bg-fun-yellow px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.2em] lg:hidden" onClick={() => setOpen(false)}>
+        <Link href={JOIN} className="hit press relative ml-auto bg-fun-yellow px-3 py-1.5 font-mono text-xs font-semibold tracking-[0.2em] lg:hidden" onClick={() => setOpen(false)}>
           JOIN
         </Link>
         <button
           type="button"
-          className="flex items-center gap-3 lg:hidden"
+          className="-mr-2 flex h-11 items-center gap-3 px-2 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "メニューを閉じる" : "メニューを開く"}
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="font-mono text-[11px] font-medium tracking-[0.2em]" aria-hidden="true">
+          <span className="font-mono text-xs font-medium tracking-[0.2em]" aria-hidden="true">
             {open ? "CLOSE" : "MENU"}
           </span>
           <span className="relative block h-3 w-6" aria-hidden="true">

@@ -1,11 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { delay as d, type Vars } from "@/lib/motion";
-import { navItems } from "@/lib/site";
 import { StageMotion } from "./Motion";
 import { Annot, ArrowLine, StackPhoto, Tri, type PhotoName } from "./Poster";
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
 // 奥行き(globals.css の .depth)。写真と、その手前に浮かせる英字
 const BUILDING: Vars = { "--depth": 0.35, "--drift": 1.5 };
 const WORD: Vars = { "--depth": 0.9, "--drift": -1.5 };
@@ -53,7 +51,7 @@ export function SectionHead({
     <div className="mb-9">
       <div data-ledge className={`flex items-center gap-3 ${invert ? "text-white/70" : "text-muted"}`} aria-hidden="true">
         <Tri className={`size-3 ${invert ? "text-fun-yellow" : "text-ink"}`} />
-        <span className="text-xs font-medium tracking-[0.2em]">{ja}</span>
+        <span className="text-[13px] font-medium tracking-[0.2em]">{ja}</span>
         <span className="h-px min-w-8 flex-1 bg-current opacity-50" />
       </div>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
@@ -64,7 +62,7 @@ export function SectionHead({
           <Link
             href={href}
             data-ledge
-            className={`group flex items-center gap-3 px-1 font-mono text-xs font-medium tracking-[0.2em] transition-colors ${
+            className={`hit group relative flex items-center gap-3 px-1 font-mono text-xs font-medium tracking-[0.2em] transition-colors ${
               invert ? "hover:bg-fun-yellow hover:text-ink" : "hover:bg-fun-yellow"
             }`}
           >
@@ -97,11 +95,9 @@ export function SubHead({ children, note, id }: { children: ReactNode; note?: st
 /**
  * 各ページのいちばん上の見出し。トップのヒーローと同じ組み方の、背の低い 1 枚。
  * そのページの箱に寄った写真を左上に置き、箱の穴あきパネルに黄色いフィルムを貼って「いまここ」を示す。
- * 読み込むと、写真 → フィルム → ページ名 → 注記の順に出る(ヒーローと同じ動き)。黄色いフィルムと黄色い札は、横から広げずにその場でフェードインする
+ * 読み込むと、写真 → フィルム → ページ名 → 説明文の順に出る(ヒーローと同じ動き)。黄色いフィルムと黄色い札は、横から広げずにその場でフェードインする
  */
 export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
-  const nav = navItems.findIndex((n) => n.en === en);
-  const no = pad2(nav + 1);
   const mod = moduleOf[en];
   const photo = `zoom-${en.toLowerCase()}` as PhotoName;
 
@@ -119,20 +115,13 @@ export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
         </span>
       </h1>
 
-      <div className="page-copy">
-        <div className="a-fade flex flex-wrap items-center gap-x-3 gap-y-1" style={d(500)} aria-hidden="true">
-          <span className="hl whitespace-nowrap px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.2em]">
-            No.{no} / {pad2(navItems.length)}
-          </span>
-          <ArrowLine length="2rem" />
-          <Annot className="text-muted">FUNGC /{en.toLowerCase()}/</Annot>
-        </div>
-        {lead && (
-          <p className="a-rise mt-4 max-w-md border-l border-ink pl-4 leading-relaxed text-ink-2 lg:text-[clamp(0.95rem,1.2cqw,1.125rem)]" style={d(700)}>
+      {lead && (
+        <div className="page-copy">
+          <p className="a-rise max-w-md border-l border-ink pl-4 leading-relaxed text-ink-2 lg:text-[clamp(0.95rem,1.2cqw,1.125rem)]" style={d(700)}>
             {lead}
           </p>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 }

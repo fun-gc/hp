@@ -34,7 +34,7 @@ export default async function NewsArticle({ params }: PageProps<"/news/[slug]">)
       </header>
       {/* 本文は content/news の Markdown をビルド時に HTML にしたもの(リポジトリ内の文章だけを表示する) */}
       <div className="prose-fun" dangerouslySetInnerHTML={{ __html: item.html }} />
-      <Link href="/news/" className="mt-14 inline-block px-1 font-mono text-xs font-medium tracking-[0.2em] hover:bg-fun-yellow">
+      <Link href="/news/" className="hit relative mt-14 inline-block px-1 font-mono text-xs font-medium tracking-[0.2em] hover:bg-fun-yellow">
         ← ALL NEWS
       </Link>
     </article>

@@ -500,7 +500,7 @@ export function PanelGame({ front }: { front: ReactNode }) {
         onClick={() => api.current?.start()}
         onPointerEnter={() => api.current?.warm()}
         onFocus={() => api.current?.warm()}
-        className="play-word play-out pin a-fade whitespace-nowrap font-poster text-[3.7cqw] font-light italic text-ink lg:text-[1.35cqw]"
+        className="play-word hit play-out pin a-fade whitespace-nowrap font-poster text-[3.7cqw] font-light italic text-ink lg:text-[1.35cqw]"
         style={at(41.5, 47, 4, 104, d(2100))}
       >
         <span className="blink">|</span> <span className="play-hint">{busy ? `loading ${Math.round(loaded * 100)}%` : failed ? "try again" : "press any button"}</span>
