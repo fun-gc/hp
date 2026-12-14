@@ -56,7 +56,6 @@ const letters: { ch: string; pos: [number, number, number, number] }[] = [
   { ch: "C", pos: [53.15, 30.8, 76, 73.2] },
 ];
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * メニューと対応する箱の面。広い画面でカーソルを乗せると黄色いフィルムが乗り、行き先の札が出て、押すとそのページへ移る。
@@ -97,10 +96,11 @@ function ModuleLinks() {
 export function HomeHero({ works, members, upcoming }: { works: number; members: number; upcoming: number }) {
   const desk = place(DESK);
   const mob = place(MOB);
+  // 予定が 1 件もないときは「00」と出さず、UPCOMING ごと外す
   const stats: [string, number][] = [
     ["WORKS", works],
     ["MEMBERS", members],
-    ["UPCOMING", upcoming],
+    ...(upcoming > 0 ? ([["UPCOMING", upcoming]] as [string, number][]) : []),
   ];
 
   return (
@@ -161,17 +161,6 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
         <circle className="a-fade" style={d(1100)} cx="59.3" cy="27.7" r="0.2" fill="var(--color-ink)" fillOpacity="0.45" />
       </svg>
 
-      {/* 黄色い面の中の注記(広い画面)。面の上の辺に沿わせて傾ける */}
-      <p
-        aria-hidden="true"
-        className="play-out pin depth a-fade hidden origin-top-left rotate-[17deg] font-mono text-[0.8cqw] font-medium leading-tight text-ink lg:block"
-        style={at(19.6, 25.6, 0, 0, { ...BUILDING, ...d(1500) })}
-      >
-        [0–100]
-        <br />
-        MEMBERS {pad2(members)}
-      </p>
-
       {/* ---- 見出しと本文 ---- */}
       <div className="hero-copy play-out-lg">
         <div className="a-wipe flex items-center gap-3" style={d(500)}>
@@ -200,17 +189,11 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
             JOIN US
             <ArrowLine length="1.5rem" />
           </Link>
-          <Link
-            href="/works/"
-            className="sweep border border-ink px-6 py-3 font-mono text-sm font-medium tracking-[0.18em] [--sweep-from:transparent] [--sweep-to:var(--color-ink)] hover:text-white"
-          >
-            WORKS
-          </Link>
         </div>
         <dl className="a-rise mt-7 flex gap-7 font-mono text-ink lg:mt-[1.8cqw] lg:max-xl:hidden" style={d(1200)}>
           {stats.map(([label, n], i) => (
             <div key={label}>
-              <dt className="text-[10px] tracking-[0.2em] text-muted">{label}</dt>
+              <dt className="text-[11px] tracking-[0.2em] text-muted">{label}</dt>
               <dd className="font-poster text-4xl font-light leading-none tabular-nums lining-nums lg:text-[clamp(2rem,2.9cqw,2.75rem)]">
                 <span className="sr-only">{n}</span>
                 {/* 00 から数え上げる(数字は CSS の counter で出す) */}

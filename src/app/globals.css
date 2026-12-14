@@ -452,6 +452,19 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   }
 }
 
+/* 3 列に並べるカード(作品、メンバー)。広い画面では、建物の箱のように 1 列ごとに 1 段ずつ下げる。行が変わっても同じ段差を繰り返す */
+@media (min-width: 64rem) {
+  .steps {
+    align-items: start;
+  }
+  .steps > :nth-child(3n + 2) {
+    margin-top: 2.4rem;
+  }
+  .steps > :nth-child(3n) {
+    margin-top: 4.8rem;
+  }
+}
+
 /* ページの中身の幅。ヘッダー、各セクション、フッターで左右の端をそろえる */
 .wrap {
   margin-inline: auto;
@@ -826,18 +839,52 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 a:hover > .arrow-line {
   translate: 0.35rem 0;
 }
-/* ボタンの地: 色を変える代わりに、左から次の色を刷り重ねる。--from が元の色、--to が重ねる色 */
-.sweep {
-  background-image: linear-gradient(90deg, var(--sweep-to) 50%, var(--sweep-from) 50%);
-  background-size: 201% 100%;
-  background-position: 100% 0;
-  transition:
-    background-position 0.45s var(--ease-poster),
-    color 0.2s 0.05s;
+/* ボタンの地: 色を変える代わりに、左から次の色を刷り重ねる。--from が元の色、--to が重ねる色。
+   重ねる色は後ろに敷いた面(::after)を横に伸ばして出す(背景の位置ではなく transform で動かす) */
+/* 位置は components の層に置き、absolute などのユーティリティで上書きできるようにする */
+@layer components {
+  .sweep {
+    position: relative;
+  }
 }
-.sweep:hover,
-.sweep:focus-visible {
-  background-position: 0 0;
+.sweep {
+  isolation: isolate;
+  background-color: var(--sweep-from);
+  transition: color 0.2s 0.05s;
+}
+.sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sweep-to);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-poster);
+}
+.sweep:hover::after,
+.sweep:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* 押したときの手応え。押しているあいだだけ 1px 沈める */
+.sweep:active,
+.press:active {
+  translate: 0 1px;
+}
+
+/* 押せる範囲を、見た目は変えずに 44px 四方まで広げる(狭い画面で指で押しやすく)。
+   要素に position が要る(付いていなければ relative を足す) */
+.hit::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 100%;
+  min-height: 100%;
+  translate: -50% -50%;
 }
 
 /* ロゴの立方体: カーソルが乗ると、3 つの面の色がひとつずつ隣へ回る */
@@ -874,7 +921,8 @@ a:hover > .arrow-line {
     translate: none;
   }
   .arrow-line,
-  .sweep {
+  .sweep,
+  .sweep::after {
     transition: none;
   }
 }

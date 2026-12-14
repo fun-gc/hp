@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Cube } from "@/components/Cube";
 import { SectionHead } from "@/components/Heading";
 import { HomeHero } from "@/components/HomeHero";
 import { NightStage } from "@/components/NightStage";
@@ -27,7 +28,7 @@ export default function Home() {
           data-ledge は、パネルから飛び出した走者が乗れる足場(PageRun.tsx)。下の HOW TO JOIN がゴール */}
       <section className="wrap relative pb-20 pt-20 lg:pb-44" aria-labelledby="home-works">
         <SectionHead ja="作品" en="WORKS" href="/works/" linkLabel="ALL WORKS" id="home-works" />
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-7">
+        <ul className="grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-7">
           {works.map((w, i) => (
             <li key={w.slug} className="lg:translate-y-[calc(var(--step)*2.4rem)]" style={{ "--step": i } as CSSProperties}>
               <Link href="/works/" className="group block">
@@ -41,19 +42,14 @@ export default function Home() {
                 <p data-ledge className="mt-3 border-t border-ink pt-2 font-bold leading-snug">
                   <span className="group-hover:bg-fun-yellow">{w.title}</span>
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-muted">↳ {w.event ?? w.year}</p>
+                <p className="mt-1 font-mono text-[13px] text-muted">↳ {w.event ?? w.year}</p>
               </Link>
             </li>
           ))}
         </ul>
-        {/* 段の先に置く注記(広い画面) */}
-        <div data-ledge className="pointer-events-none absolute bottom-16 left-8 hidden items-center gap-4 text-ink lg:flex" aria-hidden="true">
+        {/* 段の先に置く斜線(広い画面)。パネルから飛び出した走者の足場も兼ねる */}
+        <div data-ledge className="pointer-events-none absolute bottom-16 left-8 hidden text-ink lg:block" aria-hidden="true">
           <Slashes count={6} />
-          <Annot>
-            {pad2(allWorks.length)} WORKS IN STOCK
-            <br />
-            <span className="text-muted">make — play — show</span>
-          </Annot>
         </div>
       </section>
 
@@ -67,19 +63,27 @@ export default function Home() {
           <div>
             <SectionHead ja="予定" en="SCHEDULE" href="/course/#schedule" linkLabel="CALENDAR" />
             {upcoming.length === 0 ? (
-              <p data-ledge className="corner-ticks px-4 py-10 text-center text-sm text-muted">
-                次の予定は準備中です。
-              </p>
+              <div data-ledge className="corner-ticks flex flex-col items-center gap-4 px-4 py-10 text-center">
+                <Cube color="yellow" className="size-8" />
+                <p className="text-sm leading-relaxed text-muted">
+                  次の講座やイベントは準備中です。
+                  <br />
+                  決まりしだい、Discord とこのページでお知らせします。
+                </p>
+                <Link href="/course/" className="hit press relative px-1 text-[13px] font-medium underline underline-offset-4 hover:bg-fun-yellow">
+                  講座の内容を見る
+                </Link>
+              </div>
             ) : (
               <ul className="border-t border-ink">
                 {upcoming.map((e, i) => (
                   <li key={i} data-ledge className="flex items-center gap-5 border-b border-ink/25 py-4">
                     <p className="w-16 shrink-0 text-center" aria-label={e.date}>
                       <span className="block font-poster text-4xl font-light leading-none tabular-nums lining-nums">{Number(e.date.slice(8))}</span>
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-muted">{monthsEn[Number(e.date.slice(5, 7)) - 1]}</span>
+                      <span className="font-mono text-xs tracking-[0.2em] text-muted">{monthsEn[Number(e.date.slice(5, 7)) - 1]}</span>
                     </p>
                     <p className="min-w-0 space-y-1">
-                      <span className="inline-block bg-ink px-2 py-0.5 font-mono text-[11px] font-medium tracking-wider text-white">{eventKindEn[e.kind]}</span>
+                      <span className="inline-block bg-ink px-2 py-0.5 font-mono text-xs font-medium tracking-wider text-white">{eventKindEn[e.kind]}</span>
                       <span className="block font-bold">{e.title}</span>
                     </p>
                   </li>

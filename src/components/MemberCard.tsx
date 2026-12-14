@@ -38,7 +38,7 @@ export function MemberCard({
       {member.roles.length > 0 && (
         <ul className="flex flex-wrap gap-2 text-xs">
           {member.roles.map((r) => (
-            <li key={r} className="border border-ink/40 px-2 py-0.5 font-mono text-[11px] font-medium tracking-wider">
+            <li key={r} className="border border-ink/40 px-2 py-0.5 font-mono text-xs font-medium tracking-wider">
               {roleEn[r]}
             </li>
           ))}
@@ -49,7 +49,7 @@ export function MemberCard({
 
       {member.favoriteGames && member.favoriteGames.length > 0 && (
         <p className="text-sm">
-          <span className="block font-mono text-[10px] tracking-[0.2em] text-muted">FAVORITE GAMES</span>
+          <span className="block font-mono text-[11px] tracking-[0.2em] text-muted">FAVORITE GAMES</span>
           {member.favoriteGames.join(" / ")}
         </p>
       )}
@@ -57,7 +57,7 @@ export function MemberCard({
       {medals.length > 0 && (
         <ul className="flex flex-wrap gap-2" aria-label="メダル">
           {medals.map((m) => (
-            <li key={m.id} title={m.description} className={`px-2 py-0.5 text-xs font-bold ${medalColor[m.color]}`}>
+            <li key={m.id} title={m.description} className={`px-2 py-0.5 text-[13px] font-bold ${medalColor[m.color]}`}>
               ★ {m.name}
             </li>
           ))}
@@ -65,19 +65,19 @@ export function MemberCard({
       )}
 
       {member.links && (
-        <p className="mt-auto flex gap-4 font-mono text-xs font-medium tracking-wider">
+        <p className="mt-auto flex gap-4 font-mono text-[13px] font-medium tracking-wider">
           {member.links.x && (
-            <a href={member.links.x} target="_blank" rel="noreferrer" className="px-0.5 hover:bg-fun-yellow">
+            <a href={member.links.x} target="_blank" rel="noreferrer" className="hit relative px-0.5 hover:bg-fun-yellow">
               X
             </a>
           )}
           {member.links.github && (
-            <a href={member.links.github} target="_blank" rel="noreferrer" className="px-0.5 hover:bg-fun-yellow">
+            <a href={member.links.github} target="_blank" rel="noreferrer" className="hit relative px-0.5 hover:bg-fun-yellow">
               GitHub
             </a>
           )}
           {member.links.website && (
-            <a href={member.links.website} target="_blank" rel="noreferrer" className="px-0.5 hover:bg-fun-yellow">
+            <a href={member.links.website} target="_blank" rel="noreferrer" className="hit relative px-0.5 hover:bg-fun-yellow">
               Web
             </a>
           )}

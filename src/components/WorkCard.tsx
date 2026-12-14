@@ -69,10 +69,10 @@ export function WorkCard({ work }: { work: Work }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="flex flex-wrap gap-2 text-xs">
-          {work.event && <span className="bg-ink px-2 py-0.5 text-[11px] font-bold text-white">{work.event}</span>}
+        <div className="flex flex-wrap gap-2 text-[13px]">
+          {work.event && <span className="bg-ink px-2 py-0.5 font-bold text-white">{work.event}</span>}
           {work.tags.map((t) => (
-            <span key={t} className="border border-ink/30 px-2 py-0.5 font-mono text-[11px] text-muted">
+            <span key={t} className="border border-ink/30 px-2 py-0.5 font-mono text-xs text-muted">
               {t}
             </span>
           ))}
@@ -85,7 +85,7 @@ export function WorkCard({ work }: { work: Work }) {
             href={work.playUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 inline-flex w-fit items-center gap-3 bg-ink px-4 py-2 font-mono text-xs font-medium tracking-[0.16em] text-white transition-colors hover:bg-fun-yellow hover:text-ink"
+            className="press mt-2 inline-flex min-h-11 w-fit items-center gap-3 bg-ink px-4 py-2 font-mono text-xs font-medium tracking-[0.16em] text-white transition-colors hover:bg-fun-yellow hover:text-ink"
           >
             {play.verb}
             {play.host && <span className="font-normal opacity-70">{play.host}</span>}

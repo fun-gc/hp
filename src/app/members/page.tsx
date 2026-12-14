@@ -23,7 +23,7 @@ export default function MembersPage() {
   const alumni = members.filter((m) => m.standing.alumni);
 
   const renderGrid = (list: typeof members) => (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="steps grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {list.map(({ member, standing }) => (
         <MemberCard key={member.discordId} member={member} standing={standing} medals={member.medals.flatMap((id) => medals.get(id) ?? [])} />
       ))}

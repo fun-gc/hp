@@ -24,7 +24,7 @@ export default function WorksPage() {
               <h2 className="text-2xl font-extrabold">{event}</h2>
               <Annot className="ml-auto text-muted">{String(items.length).padStart(2, "0")} WORKS</Annot>
             </div>
-            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="steps grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((w) => (
                 <WorkCard key={w.slug} work={w} />
               ))}
