@@ -116,6 +116,11 @@ test("手で足した項目は、編集画面から保存しても消えない",
   const built = buildFile({ kind: "news", key: "2026-10-01-x", data: { title: "新しいタイトル", date: "2026-10-01", tags: [] }, body: "本文" }, current);
   assert.equal(built.content, "---\ntitle: 新しいタイトル\ndate: 2026-10-01\ndraft: true\nupdated: 2026-10-02\n---\n本文\n");
 
+  const work = { title: "作品", authors: ["作者"], year: 2026 };
+  const currentWork = "---\ntitle: 作品\nauthors: [作者]\nyear: 2026\nvideoPath: /works/2026-x-pv.mp4\n---\n説明\n";
+  const builtWork = buildFile({ kind: "works", key: "2026-x", data: work, body: "新しい説明" }, currentWork);
+  assert.equal(workSchema.parse(matter(builtWork.content).data).videoPath, "/works/2026-x-pv.mp4");
+
   const member = { discordId: "123456789012345678", name: "ふぐ", admissionYear: 2025, public: true, roles: ["artist"] };
   const builtMember = buildFile({ kind: "members", key: member.discordId, data: member }, JSON.stringify({ ...member, note: "運営のメモ" }));
   assert.equal(JSON.parse(builtMember.content).note, "運営のメモ");

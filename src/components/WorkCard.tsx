@@ -36,7 +36,18 @@ export function WorkCard({ work }: { work: Work }) {
   return (
     <article className="corner-ticks flex flex-col border border-ink/25 bg-paper-2 p-1.5 text-ink">
       <div className="relative aspect-video overflow-hidden bg-ink">
-        {work.youtubeId && playing ? (
+        {work.videoPath ? (
+          <video
+            className="size-full object-contain"
+            controls
+            playsInline
+            preload="none"
+            poster={poster}
+            aria-label={`${work.title} の紹介動画`}
+          >
+            <source src={work.videoPath} type="video/mp4" />
+          </video>
+        ) : work.youtubeId && playing ? (
           <iframe
             className="absolute inset-0 size-full"
             src={`https://www.youtube-nocookie.com/embed/${work.youtubeId}?autoplay=1`}
