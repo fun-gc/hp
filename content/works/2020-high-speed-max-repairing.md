@@ -2,6 +2,7 @@
 title: High-speed MAX repairing -end century-
 authors: [FUGU 合同制作]
 year: 2020
+month: 1
 event: Global Game Jam 2020
 playUrl: https://unityroom.com/games/highspeed_max
 playLabel: unityroom で遊ぶ
