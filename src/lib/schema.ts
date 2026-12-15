@@ -62,6 +62,7 @@ export const workSchema = z.object({
   playUrl: z.url().optional(),
   playLabel: z.string().optional(),
   youtubeId: z.string().optional(),
+  videoPath: z.string().regex(/^\/works\/[a-z0-9-]+\.mp4$/).optional(),
   // public/ 以下に置いた画像や GIF のパス(例: /works/xxx.gif)。YouTube のサムネイルより優先する
   thumbnail: z.string().startsWith("/").optional(),
   tags: z.array(z.string()).default([]),
