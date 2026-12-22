@@ -37,9 +37,9 @@ export function Thumb({ work, large = false }: { work: Work; large?: boolean }) 
   return src ? <Poster src={src} contain={Boolean(work.thumbnail)} /> : <NoImage />;
 }
 
-export const hasVideo = (work: Work) => Boolean(work.videoPath || work.youtubeId);
+const hasVideo = (work: Work) => Boolean(work.videoPath || work.youtubeId);
 
-/** 16:9 の画面。動画のある作品は、押すとその場で再生する。作品を切り替えるときは key を変えて、再生を止める */
+/** 16:9 の画面。動画のある作品は、画像を押すとその場で再生する(再生マークは出さない)。作品を切り替えるときは key を変えて、再生を止める */
 export function Screen({ work, className = "" }: { work: Work; className?: string }) {
   const [playing, setPlaying] = useState(false);
   return (
@@ -55,15 +55,8 @@ export function Screen({ work, className = "" }: { work: Work; className?: strin
           allowFullScreen
         />
       ) : hasVideo(work) ? (
-        <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`${work.title} の紹介動画を再生`}>
+        <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 cursor-pointer" aria-label={`${work.title} の紹介動画を再生`}>
           <Thumb work={work} large />
-          <span className="absolute inset-0 grid place-items-center">
-            <span className="grid size-14 place-items-center bg-fun-yellow text-ink transition group-hover:scale-110">
-              <svg viewBox="0 0 24 24" className="ml-1 size-6" aria-hidden="true">
-                <path d="M6 4l14 8-14 8z" fill="currentColor" />
-              </svg>
-            </span>
-          </span>
         </button>
       ) : (
         <Thumb work={work} large />

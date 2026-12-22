@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Work } from "@/lib/schema";
 import { playLinkEn } from "@/lib/en";
 import { workPoster } from "@/lib/work";
@@ -28,7 +28,8 @@ export function Poster({ src, contain = false }: { src: string; contain?: boolea
 /* eslint-enable @next/next/no-img-element */
 
 // 作品カード。サムネイルを押したときだけ YouTube を読み込むので、一覧ページが重くならない。
-export function WorkCard({ work }: { work: Work }) {
+// media を渡すと、サムネイルの代わりにそれを置く(見せ方の案の試作 src/app/works/lab で使う)。
+export function WorkCard({ work, media }: { work: Work; media?: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const poster = workPoster(work);
   const play = playLinkEn(work);
@@ -36,7 +37,9 @@ export function WorkCard({ work }: { work: Work }) {
   return (
     <article className="corner-ticks flex flex-col border border-ink/25 bg-paper-2 p-1.5 text-ink">
       <div className="relative aspect-video overflow-hidden bg-ink">
-        {work.videoPath ? (
+        {media ? (
+          media
+        ) : work.videoPath ? (
           <video
             className="size-full object-contain"
             controls

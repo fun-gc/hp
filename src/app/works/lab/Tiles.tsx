@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import type { Work } from "@/lib/schema";
 import { workFiscalYear } from "@/lib/work";
-import { hasVideo, PlayLink, Screen, Tags, Thumb } from "./media";
+import { PlayLink, Screen, Tags, Thumb } from "./media";
 
 /**
  * 案 B: 大小のタイルで必ず長方形に収まる敷き方を決める。大きいタイルは 4 マス分なので、
@@ -45,19 +45,12 @@ export function Tiles({ works }: { works: Work[] }) {
         <ul className="lab-tiles">
           {works.map((w, i) => (
             <li key={w.slug} data-big={sizes[i]}>
-              <button type="button" onClick={() => show(i)} className="group relative block size-full overflow-hidden bg-ink text-left text-white [container-type:inline-size]">
+              <button type="button" onClick={() => show(i)} className="group relative block cursor-pointer size-full overflow-hidden bg-ink text-left text-white [container-type:inline-size]">
                 <Thumb work={w} large={Boolean(sizes[i])} />
                 <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/75 to-transparent px-3 pb-2.5 pt-10 lg:px-4 lg:pb-3.5">
                   <span className={`block font-mono text-white/75 ${sizes[i] ? "text-[13px]" : "text-xs"}`}>{workFiscalYear(w)}年度</span>
                   <span className={`line-clamp-2 font-extrabold leading-snug ${sizes[i] ? "text-xl lg:text-3xl" : "text-[13px] lg:text-base"}`}>{w.title}</span>
                 </span>
-                {hasVideo(w) && (
-                  <span className={`absolute right-0 top-0 grid place-items-center bg-fun-yellow text-ink ${sizes[i] ? "size-11" : "size-7"}`} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" className="size-1/2">
-                      <path d="M6 4l14 8-14 8z" fill="currentColor" />
-                    </svg>
-                  </span>
-                )}
                 <span className="absolute inset-0 border-fun-yellow transition-[border-width] duration-150 group-hover:border-4 group-focus-visible:border-4" aria-hidden="true" />
               </button>
             </li>

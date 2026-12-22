@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { WorkCard } from "@/components/WorkCard";
 import type { Work } from "@/lib/schema";
 import { workFiscalYear } from "@/lib/work";
+import { Screen } from "./media";
 
 export const yearModes = [
   { id: "rail", name: "レール" },
@@ -108,7 +109,7 @@ export function Packed({ works, mode }: { works: Work[]; mode: YearMode }) {
                 <span className="mb-px h-px flex-1 bg-ink" aria-hidden="true" />
               </p>
             )}
-            <WorkCard work={w} />
+            <WorkCard work={w} media={<Screen work={w} />} />
           </div>
         );
       })}
