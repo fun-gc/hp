@@ -35,7 +35,7 @@ export default function MembersPage() {
       <PageHeading en="MEMBERS" />
       <div className="wrap py-16 sm:py-20">
         {members.length === 0 ? (
-          <p className="border border-ink/30 px-4 py-16 text-center text-muted">メンバー紹介は準備中です。</p>
+          <p className="border border-ink/30 px-4 py-16 text-center text-muted">メンバー紹介はいま準備しています。</p>
         ) : (
           <div className="space-y-20">
             {active.length > 0 && renderGrid(active)}

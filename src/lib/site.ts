@@ -5,7 +5,7 @@ export const site = {
   // 英語で GC を言い換えるときは Game Circle や Game Club ではなく、Game Creators にそろえる。
   fullName: "FUN Game Creators",
   description:
-    "公立はこだて未来大学のゲーム制作サークル FUNGC の公式サイト。Unity を使ったゲーム開発講座、新入生歓迎イベント Miraive や未来祭でのゲーム展示、チームでの長期ゲーム開発をしています。",
+    "公立はこだて未来大学のゲーム制作サークル FUNGC の公式サイトです。Unity の講座を開いたり、Miraive や未来祭でゲームを展示したり、チームでじっくり開発したりしています。",
   url: "https://fungc.org",
   university: "公立はこだて未来大学",
   universityEn: "Future University Hakodate",
