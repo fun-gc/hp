@@ -166,7 +166,7 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
         </h1>
         <p className="a-rise mt-4 max-w-md [word-break:auto-phrase] leading-relaxed text-ink-2 lg:mt-[1.3cqw] lg:max-w-none lg:text-[clamp(0.9rem,1.15cqw,1.25rem)]" style={d(900)}>
           <span className="block">Unity の講座、ゲームの展示、チーム開発をしています。</span>
-          <span className="block">活動場所は Discord と学内です。</span>
+          <span className="block">ふだんは Discord と学内で活動しています。</span>
         </p>
         <div className="a-rise mt-6 flex flex-wrap items-center gap-3 lg:mt-[1.8cqw]" style={d(1050)}>
           {/* いちばん押してほしいボタンなので、ページでただ 1 つの黄色いボタンにする */}

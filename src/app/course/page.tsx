@@ -18,9 +18,9 @@ export default function CoursePage() {
         en="COURSE"
         lead={
           <>
-            Unity をメインにしたゲーム開発講座です。
+            Unity を使ったゲーム開発講座です。
             <br />
-            初めての方も気軽にお声かけください。
+            初めての方も気軽に声をかけてください。
           </>
         }
       />
@@ -29,7 +29,7 @@ export default function CoursePage() {
         <section id="schedule" className="scroll-mt-24">
           <SubHead>講座・イベントの日程</SubHead>
           <p className="mb-6 text-muted">
-            日付を押すと、その日の予定だけを表示します。
+            日付を押すと、その日の予定が見られます。
           </p>
           <ScheduleCalendar events={events} buildDate={buildDate} />
           {/* 講座資料のリポジトリを公開したら(site.courseRepoPublic)、ここにリンクを出す */}

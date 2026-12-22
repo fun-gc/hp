@@ -10,21 +10,21 @@ export const metadata: Metadata = { title: "活動紹介" };
 const activities = [
   {
     title: "ゲーム開発講座",
-    text: "Unity をメインにしたゲーム開発講座を定期的に開いています。1 回 90 分で、先に動かして体験し、あとから用語と仕組みを学ぶ流れです。",
+    text: "Unity を使ったゲーム開発講座を定期的に開いています。1 回 90 分で、まずは実際に動かしてみて、あとから用語や仕組みを確認します。",
     link: { href: "/course/", label: "講座の内容と日程を見る" },
   },
   {
     title: `新入生歓迎イベント ${site.events.welcome} での展示`,
-    text: "春の新入生歓迎イベントで、メンバーがつくったゲームを展示します。",
+    text: "春の新入生歓迎イベントでは、メンバーがつくったゲームを展示します。",
   },
   {
     title: `学校祭「${site.events.festival}」での展示`,
-    text: "毎年の学校祭で、1 年間の成果となるゲームを展示しています。過去の展示作品は作品ページで遊べます。",
+    text: "毎年の学校祭で、1 年間の成果としてゲームを展示しています。これまでの作品は作品ページから遊べます。",
     link: { href: "/works/", label: "これまでの作品を見る" },
   },
   {
     title: "チームでの長期開発",
-    text: "企画・プログラム・グラフィック・サウンドを分担し、ひとつのゲームを長い期間かけてつくっています。",
+    text: "企画、プログラム、グラフィック、サウンドを分担して、ひとつのゲームをじっくりつくっています。",
     id: "team",
   },
 ];
@@ -32,7 +32,7 @@ const activities = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeading en="ABOUT" lead={`FUNGC は${site.university}のゲーム制作サークルです。活動の拠点は Discord と学内です。`} />
+      <PageHeading en="ABOUT" lead={`FUNGC は${site.university}のゲーム制作サークルです。ふだんは Discord と学内で活動しています。`} />
 
       <div className="wrap py-16 sm:py-20">
         <ul>
@@ -45,7 +45,7 @@ export default function AboutPage() {
                 {a.id === "team" && (
                   <p className="flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-1 border-l-4 border-fun-yellow bg-paper-2 px-5 py-4">
                     <span className="text-sm font-bold text-muted">開発中</span>
-                    <span className="font-bold">いまはメトロイドヴァニアを開発しています。</span>
+                    <span className="font-bold">いまはメトロイドヴァニアをつくっています。</span>
                   </p>
                 )}
                 {a.link && (
@@ -63,7 +63,7 @@ export default function AboutPage() {
           <div>
             <SubHead>FUNGC のこれまで</SubHead>
             <p className="leading-relaxed text-ink-2">
-              以前は「FUGU(FUN Game Unity)」という名前で活動し、Global Game Jam への参加や未来祭でのオンライン作品展示を行っていました。現在は FUNGC({site.fullName})として活動を続けています。
+              もとは「FUGU(FUN Game Unity)」という名前で、Global Game Jam に出たり、未来祭でオンライン展示をしたりしていました。いまは FUNGC({site.fullName})として活動しています。
             </p>
           </div>
           <div>

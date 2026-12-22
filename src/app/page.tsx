@@ -38,9 +38,9 @@ export default function Home() {
                 <div data-ledge className="flex flex-col items-center gap-4 border border-ink/30 px-4 py-10 text-center">
                   <Cube color="yellow" className="size-8" />
                   <p className="leading-relaxed text-muted">
-                    次の講座やイベントは準備中です。
+                    次の講座やイベントはいま準備中です。
                     <br />
-                    決まりしだい、Discord とこのページでお知らせします。
+                    予定が決まったら、Discord とこのページでお知らせします。
                   </p>
                   <Link href="/course/" className="hit press relative px-1 text-[15px] font-bold underline underline-offset-4 hover:bg-fun-yellow hover:text-on-yellow">
                     講座の内容を見る

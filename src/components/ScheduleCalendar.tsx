@@ -131,7 +131,7 @@ export function ScheduleCalendar({ events, buildDate }: { events: ScheduleEvent[
           </p>
           {listed.length === 0 ? (
             <p className="border border-dashed border-ink/40 px-4 py-8 text-center text-sm text-muted">
-              この月の予定はまだありません。決まりしだい追加します。
+              この月の予定はまだありません。決まったらここに追加します。
             </p>
           ) : (
             <ul className="max-h-[32rem] min-h-0 divide-y divide-line overflow-y-auto overscroll-contain border-y border-line lg:max-h-none lg:flex-1">
