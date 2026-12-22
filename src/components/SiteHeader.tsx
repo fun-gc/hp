@@ -21,7 +21,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href="/" className="logo-spin flex h-11 items-center gap-3" onClick={() => setOpen(false)}>
           <LogoMark className="size-8" />
-          <span className="font-label text-[1.65rem] font-bold leading-none tracking-wide">{site.name}</span>
+          <span className="font-poster text-[1.55rem] font-bold leading-none tracking-[0.03em]">{site.name}</span>
           <span className="hidden border-l border-ink/40 pl-3 text-xs font-bold leading-snug text-ink-2 xl:block">
             {site.university}
             <br />

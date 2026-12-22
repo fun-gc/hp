@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <LogoMark className="size-9" />
-            <span className="font-label text-3xl font-bold leading-none tracking-wide">{site.name}</span>
+            <span className="font-poster text-[1.75rem] font-bold leading-none tracking-[0.03em]">{site.name}</span>
           </div>
           <p className="text-sm leading-relaxed text-white/80">
             {site.university} ゲーム制作サークル

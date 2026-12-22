@@ -19,7 +19,7 @@ const barlow = Barlow({
   display: "swap",
 });
 
-// ヒーローの黄色い FUNGC と press any button(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
+// ロゴの文字と、ヒーローの黄色い FUNGC・press any button(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
 const raleway = Raleway({
   variable: "--font-raleway",
   subsets: ["latin"],

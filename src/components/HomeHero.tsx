@@ -6,14 +6,14 @@ import { PanelGame } from "./PanelGame";
 import { Arrow, FarShore, StackPhoto } from "./Poster";
 
 // トップページのヒーロー。1 枚のポスターとして組む:
-//   空と霧の向こうの函館山 → 建物(切り抜き写真)→ 手前の箱だけの写真 → 黄色い大文字 → 注記と線、の順に重ねる。黄色い大文字は、どの箱よりも手前に置く。
+//   空と霧の向こうの函館山 → 建物(切り抜き写真)→ 手前の箱だけの写真 → 黄色い大文字 → 線、の順に重ねる。黄色い大文字は、どの箱よりも手前に置く。
 //   斜体の「press any button」を押すと、カメラが黄色いパネルの正面へ回り込み、パネルでミニゲームが遊べる(PanelGame)。
 //   ボタンの黄色は、いちばん押してほしい 入部のボタンにだけ使う。
 //   遊んでいるあいだは、play-out の付いた層を引かせる(play-out-lg は広い画面でだけ。globals.css の「パネルのミニゲーム」)。
 // 中の位置は、舞台(.stage)の幅を 100 とした単位。広い画面は横長(100 × 56.25)、狭い画面は縦長に組み直す。
 //
 // 動き(globals.css の「動き」):
-//   読み込むと、写真 → 黄色の大文字 → 線と注記の順に、刷り重ねるように出る(a-*、--d は始まるまでのミリ秒)。
+//   読み込むと、写真 → 黄色の大文字 → 線の順に、刷り重ねるように出る(a-*、--d は始まるまでのミリ秒)。
 //   .depth の付いた層は、カーソルとスクロールに合わせて少しずつ違う量だけ動き、重ねた紙のような奥行きが出る(StageMotion)。
 
 /** 位置を CSS 変数で渡す(globals.css の .pin)。x, y は広い画面、mx, my は狭い画面。more で、動きの変数を足す */
@@ -54,7 +54,6 @@ const letters: { ch: string; pos: [number, number, number, number] }[] = [
   { ch: "G", pos: [43.65, 24.68, 57.6, 60.24] },
   { ch: "C", pos: [53.15, 30.8, 76, 73.2] },
 ];
-
 
 /**
  * メニューと対応する箱の面。広い画面でカーソルを乗せると黄色いフィルムが乗り、行き先の札が出て、押すとそのページへ移る。
@@ -142,7 +141,7 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
 
       <ModuleLinks />
 
-      {/* ---- 線(広い画面)。箱の角から引き出した線と、弧 ---- */}
+      {/* ---- 線(広い画面)。左下の大きな弧 ---- */}
       <svg
         className="play-out depth pointer-events-none absolute left-0 top-0 hidden h-[56.25cqw] w-[100cqw] lg:block"
         style={BUILDING}
@@ -151,13 +150,8 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
         aria-hidden="true"
         fill="none"
       >
-        {/* 線の太さも絵の中の単位(幅 1440px の画面で 1px)。pathLength を 1 にして、a-draw で端から引く。
-            引き出し線は墨の細線で控えめにする */}
-        {/* H07 の角から、見出しへ引き出す線 */}
-        <line className="a-draw" style={d(1150)} pathLength={1} x1="59.3" y1="27.7" x2="64" y2="25.75" stroke="var(--color-ink)" strokeWidth="0.07" strokeOpacity="0.35" />
-        {/* 大きな弧 */}
+        {/* 線の太さも絵の中の単位(幅 1440px の画面で 1px)。pathLength を 1 にして、a-draw で端から引く */}
         <path className="a-draw [animation-duration:2s]" style={d(700)} pathLength={1} d="M -4 20 A 58 58 0 0 0 62 60" stroke="var(--color-fun-yellow)" strokeWidth="0.07" />
-        <circle className="a-fade" style={d(1100)} cx="59.3" cy="27.7" r="0.2" fill="var(--color-ink)" fillOpacity="0.45" />
       </svg>
 
       {/* ---- 見出しと本文 ---- */}

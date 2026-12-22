@@ -33,7 +33,7 @@
   --font-sans: "Noto Sans JP Variable", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   /* 見出しに添える英語 */
   --font-label: var(--font-barlow), sans-serif;
-  /* 細い英字。トップのヒーロー(黄色い FUNGC と press any button)にだけ使う。見出しや本文は日本語の --font-sans */
+  /* 幾何学的な英字。ロゴの文字と、トップのヒーロー(黄色い FUNGC と press any button)にだけ使う。見出しや本文は日本語の --font-sans */
   --font-poster: var(--font-raleway), sans-serif;
   /* 等幅。ミニゲームの表示、コードにだけ使う */
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
