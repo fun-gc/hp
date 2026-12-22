@@ -1,5 +1,5 @@
 // Discord サーバーの参加人数(Bot などのアプリを除く)を数え、content/discord-stats.json に書き出す。
-// トップの「MEMBERS」に出す数で、予定と同じくビルドのたび(bot/calendar/sync.mjs から)数え直す。
+// トップの「メンバー」に出す数で、予定と同じくビルドのたび(bot/calendar/sync.mjs から)数え直す。
 //
 // メンバーの一覧を読むには、Developer Portal の Bot の設定で「Server Members Intent」を ON にしておく。
 // OFF のときや読めなかったときはファイルを書かず、サイトはメンバー欄に載っている人数を出す(ビルドは止めない)。

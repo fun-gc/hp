@@ -4,7 +4,7 @@ import { WorkLibrary } from "@/components/WorkLibrary";
 import { WorkTimeline } from "@/components/WorkTimeline";
 import { getWorks } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Works" };
+export const metadata: Metadata = { title: "作品" };
 
 export default function WorksPage() {
   const works = getWorks();

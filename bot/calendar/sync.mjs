@@ -105,7 +105,7 @@ export async function syncDiscordEvents({ out = defaultOut, react = false, log =
     guildIds.add(channel.guild_id);
   }
 
-  // トップの MEMBERS に出す、サーバーの参加人数(アプリを除く)。予定の隣に discord-stats.json として書き出す
+  // トップの「メンバー」に出す、サーバーの参加人数(アプリを除く)。予定の隣に discord-stats.json として書き出す
   const [guildId] = guildIds;
   if (guildId) await syncMemberCount({ token, guildId, out: path.join(path.dirname(out), "discord-stats.json"), log });
 

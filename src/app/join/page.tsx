@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { PageHeading, SubHead } from "@/components/Heading";
+import { PageHeading, SectionHead, SubHead } from "@/components/Heading";
 import { NightStage } from "@/components/NightStage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Join" };
+export const metadata: Metadata = { title: "入部案内" };
 
 const steps = [
   { title: "フォームで入部・見学を申し込む", text: "入部・見学フォームで希望する内容を選び、名前とメールアドレスを入力してください。相談は下の連絡先でも受け付けています。" },
@@ -18,9 +18,7 @@ export default function JoinPage() {
 
       <div className="wrap grid gap-16 py-16 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <section aria-labelledby="join-form-heading">
-          <SubHead id="join-form-heading" note="GOOGLE FORM">
-            Join / Visit
-          </SubHead>
+          <SubHead id="join-form-heading">入部・見学の申し込み</SubHead>
           {site.joinFormUrl ? (
             <a
               href={site.joinFormUrl}
@@ -29,7 +27,7 @@ export default function JoinPage() {
               className="sweep inline-flex items-center gap-3 px-7 py-4 text-lg font-extrabold text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white"
             >
               今すぐ参加
-              <span className="font-mono text-sm font-normal" aria-hidden="true">
+              <span className="text-base" aria-hidden="true">
                 ↗
               </span>
               <span className="sr-only">(Google フォームが新しいタブで開きます)</span>
@@ -40,18 +38,16 @@ export default function JoinPage() {
         </section>
 
         <section aria-labelledby="join-steps-heading">
-          <SubHead id="join-steps-heading" note="3 STEPS">
-            How to join
-          </SubHead>
+          <SubHead id="join-steps-heading">参加までの流れ</SubHead>
           <ol>
             {steps.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-b border-ink/25 py-5 first:pt-0">
-                <span className="font-poster text-5xl font-light leading-none tabular-nums lining-nums" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
+              <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-ink/25 py-5 first:pt-0">
+                <span className="grid size-10 place-items-center bg-ink text-xl font-extrabold text-white" aria-hidden="true">
+                  {i + 1}
                 </span>
                 <div className="space-y-1">
                   <p className="text-lg font-extrabold">{s.title}</p>
-                  <p className="text-sm leading-relaxed text-muted">{s.text}</p>
+                  <p className="leading-relaxed text-ink-2">{s.text}</p>
                 </div>
               </li>
             ))}
@@ -59,13 +55,11 @@ export default function JoinPage() {
         </section>
       </div>
 
-      {/* トップの「Join us」と同じ、夜の建物 */}
+      {/* トップの「入部案内」と同じ、夜の建物 */}
       <div id="contact" className="scroll-mt-16">
         <NightStage labelledBy="contact-heading">
-          <h2 id="contact-heading" className="poster-word text-6xl sm:text-8xl">
-            Contact
-          </h2>
-          <p className="mt-6 max-w-md border-l border-white/60 pl-4 leading-relaxed text-white/85">
+          <SectionHead ja="お問い合わせ" en="CONTACT" invert id="contact-heading" />
+          <p className="max-w-md leading-relaxed text-white/90">
             入部や見学の相談、展示・取材のご依頼などはこちらからどうぞ。
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -74,12 +68,12 @@ export default function JoinPage() {
                 href={site.contactFormUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="bg-fun-yellow px-6 py-3 font-mono text-sm font-medium tracking-[0.18em] text-ink transition-colors hover:bg-white"
+                className="bg-fun-yellow px-6 py-3 font-extrabold text-ink transition-colors hover:bg-white"
               >
-                CONTACT FORM
+                お問い合わせフォーム
               </a>
             )}
-            <a href={`mailto:${site.email}`} className="border border-white px-6 py-3 font-mono text-sm font-medium tracking-wider transition-colors hover:bg-white hover:text-ink">
+            <a href={`mailto:${site.email}`} className="border border-white px-6 py-3 font-bold transition-colors hover:bg-white hover:text-ink">
               {site.email}
             </a>
           </div>

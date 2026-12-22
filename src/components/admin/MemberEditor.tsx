@@ -137,7 +137,7 @@ export function MemberEditor({ items, works, user, busy, save }: { items: Member
                     <span className="min-w-0">
                       <span className="block font-bold leading-snug">
                         {m.broken ? m.key : m.data.name}
-                        {m.key === user.id && <span className="ml-2 font-mono text-[10px] text-muted">YOU</span>}
+                        {m.key === user.id && <span className="ml-2 text-xs font-bold text-muted">自分</span>}
                       </span>
                       <span className="block font-mono text-[11px] text-muted">
                         {m.broken ? "読み込めません" : m.data.public === false ? "非公開" : `${m.data.admissionYear} 年度入学`}

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* 赤・緑・黄は講座テンプレート(FUN GC 講座テンプレート.pdf)から取った値。
-   ポスター風の試作では、紙を霧のような青みのグレーに、文字を紺の墨色にしている */
+   紙は霧のような青みのグレー、文字は紺の墨色(トップのヒーローの写真に合わせている) */
 @theme {
   --color-paper: #dde1e5;
-  --color-paper-2: #eceef0;
+  --color-paper-2: #f6f7f8;
   /* ヒーローの空の上のほう。下へ行くほど paper に近づけ、ページの地につなげる */
   --color-sky: #c2c9d0;
   --color-ink: #15202a;
@@ -30,10 +30,12 @@
 }
 
 @theme inline {
-  --font-sans: "LINE Seed JP", system-ui, sans-serif;
-  /* 大きく置く細い英字 */
-  --font-poster: var(--font-raleway), "LINE Seed JP", sans-serif;
-  /* 等幅の注記 */
+  --font-sans: "Noto Sans JP Variable", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  /* 見出しに添える英語 */
+  --font-label: var(--font-barlow), sans-serif;
+  /* 幾何学的な英字。ロゴの文字と、トップのヒーロー(黄色い FUNGC と press any button)にだけ使う。見出しや本文は日本語の --font-sans */
+  --font-poster: var(--font-raleway), sans-serif;
+  /* 等幅。ミニゲームの表示、コードにだけ使う */
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
@@ -61,6 +63,19 @@ html {
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
+}
+/* 最後の行に 1、2 文字だけ残らないようにし、見出しは文節の切れ目で折り返す(対応していないブラウザではふつうに折り返す) */
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  word-break: auto-phrase;
 }
 
 /* 紙のざらつき。建物の写真を置く舞台(ヒーロー、各ページの見出し、夜の建物)にだけ薄く重ね、写真と平らな空の色をなじませる。
@@ -353,10 +368,8 @@ body {
   background: var(--color-ink);
   color: #fff;
   padding: 0.3rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.2;
   clip-path: inset(0 calc((1 - var(--on, 0)) * 100%) 0 0);
   transition: clip-path 0.4s var(--ease-poster);
@@ -386,8 +399,16 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 }
 .page-word {
   position: relative;
-  margin: 68cqw 0 0 1.25rem;
-  font-size: 19cqw;
+  margin: 70cqw 0 0 1.25rem;
+  font-size: 11.5cqw;
+  line-height: 1.15;
+}
+/* ページ名の下に小さく添える英語 */
+.page-word-en {
+  margin-top: 0.5em;
+  font-size: 0.32em;
+  line-height: 1;
+  letter-spacing: 0.06em;
 }
 .page-copy {
   position: relative;
@@ -409,21 +430,21 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   }
   .page-word {
     position: absolute;
-    left: 38cqw;
-    top: 15.2cqw;
+    left: 52cqw;
+    top: 10.5cqw;
     margin: 0;
-    font-size: 12.5cqw;
+    font-size: 5.6cqw;
   }
   .page-copy {
     position: absolute;
-    left: 66cqw;
-    top: 7.5cqw;
-    width: 28cqw;
+    left: 52cqw;
+    top: 21.5cqw;
+    width: 42cqw;
     padding: 0;
   }
 }
 
-/* 夜の建物(トップの Join us、/join/ の Contact)。ヒーローと同じカメラで、明かりだけが黄色く残る */
+/* 夜の建物(トップの入部案内、/join/ のお問い合わせ)。ヒーローと同じカメラで、明かりだけが黄色く残る */
 .night {
   background: linear-gradient(#070d15, #101a25 70%, var(--color-ink));
 }
@@ -499,9 +520,6 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   z-index: 1;
   pointer-events: none;
 }
-.dusk + .night .night-note {
-  z-index: 1;
-}
 @media (prefers-reduced-motion: reduce) {
   .dusk {
     transition: none;
@@ -532,19 +550,6 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   }
   .tiles > [data-big="right"] {
     grid-column: 3 / span 2;
-  }
-}
-
-/* 3 列に並べるカード(メンバー)。広い画面では、建物の箱のように 1 列ごとに 1 段ずつ下げる。行が変わっても同じ段差を繰り返す */
-@media (min-width: 64rem) {
-  .steps {
-    align-items: start;
-  }
-  .steps > :nth-child(3n + 2) {
-    margin-top: 2.4rem;
-  }
-  .steps > :nth-child(3n) {
-    margin-top: 4.8rem;
   }
 }
 
@@ -580,34 +585,9 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   pointer-events: none;
 }
 
-/* 大きく置く細い英字 */
-.poster-word {
-  font-family: var(--font-poster);
-  font-weight: 300;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
-}
-
 /* 写真の上に黄色を重ねる(乗算)。建物の面に黄色いフィルムを貼ったように見える */
 .tint {
   mix-blend-mode: multiply;
-}
-
-/* 細い線の四隅だけを描く枠(図面のトンボ) */
-.corner-ticks {
-  --tick: currentColor;
-  background-image:
-    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
-    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
-    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
-    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick));
-  background-position:
-    top left, top left, top right, top right,
-    bottom left, bottom left, bottom right, bottom right;
-  background-size:
-    10px 1px, 1px 10px, 10px 1px, 1px 10px,
-    10px 1px, 1px 10px, 10px 1px, 1px 10px;
-  background-repeat: no-repeat;
 }
 
 /* 斜めの縞(ハッチング) */
@@ -858,7 +838,7 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   animation: blink 1.1s steps(1) infinite;
 }
 
-/* 数字を 00 から数え上げる(--to に目標の数を入れる)。読み上げ用の数字は別に置く */
+/* 数字を 0 から数え上げる(--to に目標の数を入れる)。読み上げ用の数字は別に置く */
 @property --n {
   syntax: "<integer>";
   initial-value: 0;
@@ -872,7 +852,7 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 .count::after {
   --n: var(--to);
   counter-reset: n var(--n);
-  content: counter(n, decimal-leading-zero);
+  content: counter(n);
   animation: count-to 1.6s var(--ease-poster) backwards;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
@@ -906,10 +886,10 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 .night[data-lights="on"] .night-photo {
   animation: lights-on 1.5s linear backwards;
 }
-.night[data-lights] :is(.night-shore, .night-note) {
+.night[data-lights] .night-shore {
   transition: opacity 1.6s 0.7s;
 }
-.night[data-lights="off"] :is(.night-shore, .night-note) {
+.night[data-lights="off"] .night-shore {
   opacity: 0;
 }
 

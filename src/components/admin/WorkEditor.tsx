@@ -223,7 +223,7 @@ function WorkForm({
             // eslint-disable-next-line @next/next/no-img-element -- 選んだ画像をそのまま見せる
             <img src={preview} alt="" className="size-full object-contain" />
           ) : (
-            <span className="grid size-full place-items-center font-mono text-xs text-white/60">NO IMAGE</span>
+            <span className="grid size-full place-items-center font-mono text-xs text-white/60">画像なし</span>
           )}
         </div>
         <div className="space-y-4">

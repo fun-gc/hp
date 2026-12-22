@@ -4,7 +4,7 @@ import { MemberCard } from "@/components/MemberCard";
 import { getMedals, getMembers } from "@/lib/content";
 import { memberStanding } from "@/lib/grade";
 
-export const metadata: Metadata = { title: "Members" };
+export const metadata: Metadata = { title: "メンバー" };
 
 export default function MembersPage() {
   // 学年はビルドした日を基準に計算する。毎日 0:17(日本時間)に自動で再ビルドするので、4 月 1 日に繰り上がる(.github/workflows/daily-rebuild.yml)。
@@ -23,7 +23,7 @@ export default function MembersPage() {
   const alumni = members.filter((m) => m.standing.alumni);
 
   const renderGrid = (list: typeof members) => (
-    <div className="steps grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {list.map(({ member, standing }) => (
         <MemberCard key={member.discordId} member={member} standing={standing} medals={member.medals.flatMap((id) => medals.get(id) ?? [])} />
       ))}
@@ -35,13 +35,13 @@ export default function MembersPage() {
       <PageHeading en="MEMBERS" />
       <div className="wrap py-16 sm:py-20">
         {members.length === 0 ? (
-          <p className="corner-ticks px-4 py-16 text-center text-muted">メンバー紹介は準備中です。</p>
+          <p className="border border-ink/30 px-4 py-16 text-center text-muted">メンバー紹介は準備中です。</p>
         ) : (
           <div className="space-y-20">
             {active.length > 0 && renderGrid(active)}
             {alumni.length > 0 && (
               <section>
-                <SubHead note={`${String(alumni.length).padStart(2, "0")} PLAYERS`}>Alumni</SubHead>
+                <SubHead>OB・OG</SubHead>
                 {renderGrid(alumni)}
               </section>
             )}

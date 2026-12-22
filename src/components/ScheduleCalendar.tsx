@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { todayInJapan } from "@/lib/date";
-import { eventKindEn, monthsEn, weekdaysEn as weekdays } from "@/lib/en";
-import type { ScheduleEvent } from "@/lib/schema";
+import { todayInJapan, weekdays } from "@/lib/date";
+import { eventKindLabels, type ScheduleEvent } from "@/lib/schema";
 
 // 印はどれも、同じ色の明度を落とした縁で囲む
 const kindStyle: Record<ScheduleEvent["kind"], { dot: string; tag: string }> = {
@@ -60,19 +59,19 @@ export function ScheduleCalendar({ events, buildDate }: { events: ScheduleEvent[
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <div className="corner-ticks border border-ink/30 bg-paper-2 p-px">
+      <div className="border border-ink/30 bg-paper-2">
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <button type="button" onClick={() => shift(-1)} className="press grid size-11 place-items-center font-bold hover:text-fun-red-ink" aria-label="前の月">
             ←
           </button>
-          <p className="font-poster text-3xl font-light tracking-wide tabular-nums lining-nums" aria-live="polite">
-            {year}.{pad(mon)}
+          <p className="text-xl font-extrabold tabular-nums sm:text-2xl" aria-live="polite">
+            {year}年{mon}月
           </p>
           <button type="button" onClick={() => shift(1)} className="press grid size-11 place-items-center font-bold hover:text-fun-red-ink" aria-label="次の月">
             →
           </button>
         </div>
-        <div className="grid grid-cols-7 text-center font-mono text-xs font-bold tracking-wider text-muted">
+        <div className="grid grid-cols-7 text-center text-sm font-bold text-muted">
           {weekdays.map((w, i) => (
             <div key={w} className={`py-2 ${i === 0 ? "text-fun-red-ink" : ""}`}>
               {w}
@@ -99,7 +98,7 @@ export function ScheduleCalendar({ events, buildDate }: { events: ScheduleEvent[
                 }`}
               >
                 <span
-                  className={`grid size-7 place-items-center font-mono font-medium ${
+                  className={`grid size-7 place-items-center font-bold tabular-nums ${
                     isToday && !isSelected ? "rounded-full bg-fun-red text-white" : ""
                   }`}
                 >
@@ -118,7 +117,7 @@ export function ScheduleCalendar({ events, buildDate }: { events: ScheduleEvent[
           {(Object.keys(kindStyle) as ScheduleEvent["kind"][]).map((k) => (
             <span key={k} className="flex items-center gap-1.5">
               <span className={`size-2.5 ${kindStyle[k].dot}`} />
-              {eventKindEn[k]}
+              {eventKindLabels[k]}
             </span>
           ))}
         </div>
@@ -127,8 +126,8 @@ export function ScheduleCalendar({ events, buildDate }: { events: ScheduleEvent[
       {/* PC では一覧の高さをカレンダーに合わせ、入りきらない分は一覧の中でスクロールする */}
       <div className="lg:relative">
         <div className="flex flex-col lg:absolute lg:inset-0">
-          <p className="mb-3 shrink-0 font-mono text-sm font-bold tracking-[0.2em]">
-            {selected ? `${monthsEn[Number(selected.slice(5, 7)) - 1]} ${selected.slice(8)}` : `${monthsEn[mon - 1]} ${year}`}
+          <p className="mb-3 shrink-0 text-lg font-extrabold">
+            {selected ? `${mon}月${Number(selected.slice(8))}日の予定` : `${mon}月の予定`}
           </p>
           {listed.length === 0 ? (
             <p className="border border-dashed border-ink/40 px-4 py-8 text-center text-sm text-muted">
@@ -139,17 +138,17 @@ export function ScheduleCalendar({ events, buildDate }: { events: ScheduleEvent[
               {listed.map((e, i) => (
                 <li key={`${e.date}-${i}`} className="flex gap-4 py-4">
                   <div className="w-14 shrink-0 text-center">
-                    <p className="font-poster text-3xl font-light leading-none">{Number(e.date.slice(8))}</p>
-                    <p className="font-mono text-xs tracking-wider text-muted">{weekdays[new Date(`${e.date}T00:00:00Z`).getUTCDay()]}</p>
+                    <p className="text-xl font-extrabold leading-tight tabular-nums">{Number(e.date.slice(8))}日</p>
+                    <p className="text-[13px] font-bold text-muted">({weekdays[new Date(`${e.date}T00:00:00Z`).getUTCDay()]})</p>
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="flex flex-wrap items-center gap-2">
-                      <span className={`px-2 py-0.5 font-mono text-xs font-bold tracking-wider ${kindStyle[e.kind].tag}`}>{eventKindEn[e.kind]}</span>
+                      <span className={`px-2 py-0.5 text-xs font-bold ${kindStyle[e.kind].tag}`}>{eventKindLabels[e.kind]}</span>
                       <span className="font-bold">{e.title}</span>
                     </p>
                     <p className="flex flex-wrap justify-between gap-x-4 text-sm text-muted">
                       <span>{[e.start && `${e.start}${e.end ? `–${e.end}` : "–"}`, e.place].filter(Boolean).join(" / ")}</span>
-                      {e.host && <span className="ml-auto font-mono text-[13px]">HOST: {e.host}</span>}
+                      {e.host && <span className="ml-auto text-[13px]">主催: {e.host}</span>}
                     </p>
                     {e.note && <p className="text-sm">{e.note}</p>}
                   </div>

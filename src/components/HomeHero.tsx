@@ -1,20 +1,19 @@
 import Link from "next/link";
 import { delay as d, type Vars } from "@/lib/motion";
 import { navItems, site } from "@/lib/site";
-import { moduleOf } from "./Heading";
 import { StageMotion } from "./Motion";
 import { PanelGame } from "./PanelGame";
-import { Annot, ArrowLine, FarShore, StackPhoto } from "./Poster";
+import { Arrow, FarShore, StackPhoto } from "./Poster";
 
 // トップページのヒーロー。1 枚のポスターとして組む:
-//   空と霧の向こうの函館山 → 建物(切り抜き写真)→ 手前の箱だけの写真 → 黄色い大文字 → 注記と線、の順に重ねる。黄色い大文字は、どの箱よりも手前に置く。
+//   空と霧の向こうの函館山 → 建物(切り抜き写真)→ 手前の箱だけの写真 → 黄色い大文字 → 線、の順に重ねる。黄色い大文字は、どの箱よりも手前に置く。
 //   斜体の「press any button」を押すと、カメラが黄色いパネルの正面へ回り込み、パネルでミニゲームが遊べる(PanelGame)。
-//   ボタンの黄色は、いちばん押してほしい JOIN US にだけ使う。
+//   ボタンの黄色は、いちばん押してほしい 入部のボタンにだけ使う。
 //   遊んでいるあいだは、play-out の付いた層を引かせる(play-out-lg は広い画面でだけ。globals.css の「パネルのミニゲーム」)。
 // 中の位置は、舞台(.stage)の幅を 100 とした単位。広い画面は横長(100 × 56.25)、狭い画面は縦長に組み直す。
 //
 // 動き(globals.css の「動き」):
-//   読み込むと、写真 → 黄色の大文字 → 線と注記の順に、刷り重ねるように出る(a-*、--d は始まるまでのミリ秒)。
+//   読み込むと、写真 → 黄色の大文字 → 線の順に、刷り重ねるように出る(a-*、--d は始まるまでのミリ秒)。
 //   .depth の付いた層は、カーソルとスクロールに合わせて少しずつ違う量だけ動き、重ねた紙のような奥行きが出る(StageMotion)。
 
 /** 位置を CSS 変数で渡す(globals.css の .pin)。x, y は広い画面、mx, my は狭い画面。more で、動きの変数を足す */
@@ -56,7 +55,6 @@ const letters: { ch: string; pos: [number, number, number, number] }[] = [
   { ch: "C", pos: [53.15, 30.8, 76, 73.2] },
 ];
 
-
 /**
  * メニューと対応する箱の面。広い画面でカーソルを乗せると黄色いフィルムが乗り、行き先の札が出て、押すとそのページへ移る。
  * ヘッダーのメニューにカーソルを乗せても、同じ面が光る(globals.css の .mod-hit)。メニューと同じ行き先なので、読み上げとタブ移動からは外す
@@ -84,7 +82,7 @@ function ModuleLinks() {
               style={{ left: `${x0.toFixed(2)}cqw`, top: `${y0.toFixed(2)}cqw`, width: `${w.toFixed(2)}cqw`, height: `${h.toFixed(2)}cqw`, clipPath: `polygon(${clip})`, ...BUILDING }}
             />
             <span data-mod={item.en} className="mod-tag depth" style={{ left: `${cx.toFixed(2)}cqw`, top: `${cy.toFixed(2)}cqw`, ...BUILDING }}>
-              {moduleOf[item.en].code} {item.en} →
+              {item.label} →
             </span>
           </div>
         );
@@ -96,11 +94,11 @@ function ModuleLinks() {
 export function HomeHero({ works, members, upcoming }: { works: number; members: number; upcoming: number }) {
   const desk = place(DESK);
   const mob = place(MOB);
-  // 予定が 1 件もないときは「00」と出さず、UPCOMING ごと外す
-  const stats: [string, number][] = [
-    ["WORKS", works],
-    ["MEMBERS", members],
-    ...(upcoming > 0 ? ([["UPCOMING", upcoming]] as [string, number][]) : []),
+  // 予定が 1 件もないときは「0件」と出さず、項目ごと外す
+  const stats: [string, number, string][] = [
+    ["作品", works, "本"],
+    ["メンバー", members, "人"],
+    ...(upcoming > 0 ? ([["これからの予定", upcoming, "件"]] as [string, number, string][]) : []),
   ];
 
   return (
@@ -143,7 +141,7 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
 
       <ModuleLinks />
 
-      {/* ---- 線(広い画面)。箱の角から引き出した線と、弧 ---- */}
+      {/* ---- 線(広い画面)。左下の大きな弧 ---- */}
       <svg
         className="play-out depth pointer-events-none absolute left-0 top-0 hidden h-[56.25cqw] w-[100cqw] lg:block"
         style={BUILDING}
@@ -152,52 +150,40 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
         aria-hidden="true"
         fill="none"
       >
-        {/* 線の太さも絵の中の単位(幅 1440px の画面で 1px)。pathLength を 1 にして、a-draw で端から引く。
-            引き出し線は墨の細線で控えめにする */}
-        {/* H07 の角から、見出しへ引き出す線 */}
-        <line className="a-draw" style={d(1150)} pathLength={1} x1="59.3" y1="27.7" x2="64" y2="25.75" stroke="var(--color-ink)" strokeWidth="0.07" strokeOpacity="0.35" />
-        {/* 大きな弧 */}
+        {/* 線の太さも絵の中の単位(幅 1440px の画面で 1px)。pathLength を 1 にして、a-draw で端から引く */}
         <path className="a-draw [animation-duration:2s]" style={d(700)} pathLength={1} d="M -4 20 A 58 58 0 0 0 62 60" stroke="var(--color-fun-yellow)" strokeWidth="0.07" />
-        <circle className="a-fade" style={d(1100)} cx="59.3" cy="27.7" r="0.2" fill="var(--color-ink)" fillOpacity="0.45" />
       </svg>
 
       {/* ---- 見出しと本文 ---- */}
       <div className="hero-copy play-out-lg">
-        <div className="a-wipe flex items-center gap-3" style={d(500)}>
-          <span className="whitespace-nowrap border border-ink px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.2em]">GAME DEV</span>
-          <ArrowLine length="2rem" />
-          <Annot className="text-muted">
-            UNITY / COURSE <span className="hidden sm:inline lg:hidden xl:inline">/ EXHIBITION / TEAM</span>
-          </Annot>
-        </div>
-        <h1 id="hero-title" className="poster-word mt-4 text-[15.5cqw] text-ink lg:mt-[1.3cqw] lg:text-[4.9cqw]">
-          <span className="a-up inline-block" style={d(600)}>
-            Game
-          </span>{" "}
-          <br className="lg:hidden" />
-          <span className="a-up inline-block" style={d(710)}>
-            Creators<span className="text-fun-red">.</span>
+        <h1 id="hero-title" className="font-extrabold text-ink">
+          <span className="a-up block text-[5.4cqw] leading-tight lg:text-[1.75cqw]" style={d(600)}>
+            {site.university}の
+          </span>
+          <span className="a-up block whitespace-nowrap text-[9.5cqw] leading-tight tracking-[-0.02em] lg:text-[3.35cqw]" style={d(710)}>
+            ゲーム制作サークル
           </span>
         </h1>
-        <p className="a-rise mt-4 max-w-md border-l border-ink pl-4 [word-break:auto-phrase] lg:max-w-none leading-relaxed text-ink-2 lg:mt-[1.5cqw] lg:text-[clamp(0.9rem,1.15cqw,1.125rem)]" style={d(900)}>
-          <span className="block">{site.university}のゲーム制作サークルです。</span>
-          <span className="block">Discord と学内を拠点に、Unity の講座、展示、チーム開発をしています。</span>
+        <p className="a-rise mt-4 max-w-md [word-break:auto-phrase] leading-relaxed text-ink-2 lg:mt-[1.3cqw] lg:max-w-none lg:text-[clamp(0.9rem,1.15cqw,1.25rem)]" style={d(900)}>
+          <span className="block">Unity の講座、ゲームの展示、チーム開発をしています。</span>
+          <span className="block">活動場所は Discord と学内です。</span>
         </p>
-        <div className="a-rise mt-6 flex flex-wrap items-center gap-3 lg:mt-[1.6cqw]" style={d(1050)}>
+        <div className="a-rise mt-6 flex flex-wrap items-center gap-3 lg:mt-[1.8cqw]" style={d(1050)}>
           {/* いちばん押してほしいボタンなので、ページでただ 1 つの黄色いボタンにする */}
-          <Link href="/join/" className="sweep group flex items-center gap-3 px-6 py-3 font-mono text-sm font-semibold tracking-[0.18em] text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white">
-            JOIN US
-            <ArrowLine length="1.5rem" />
+          <Link href="/join/" className="sweep group flex items-center gap-3 px-7 py-3.5 text-lg font-extrabold lg:px-[1.7cqw] lg:py-[0.9cqw] lg:text-[clamp(0.95rem,1.25cqw,1.25rem)] text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white">
+            入部・見学はこちら
+            <Arrow />
           </Link>
         </div>
-        <dl className="a-rise mt-7 flex gap-7 font-mono text-ink lg:mt-[1.8cqw] lg:max-xl:hidden" style={d(1200)}>
-          {stats.map(([label, n], i) => (
-            <div key={label}>
-              <dt className="text-[11px] tracking-[0.2em] text-muted">{label}</dt>
-              <dd className="font-poster text-4xl font-light leading-none tabular-nums lining-nums lg:text-[clamp(2rem,2.9cqw,2.75rem)]">
+        <dl className="a-rise mt-6 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-ink-2 lg:mt-[1.6cqw] lg:text-[clamp(0.85rem,1.05cqw,1.125rem)] lg:max-xl:hidden" style={d(1200)}>
+          {stats.map(([label, n, unit], i) => (
+            <div key={label} className="flex items-baseline gap-2">
+              <dt>{label}</dt>
+              <dd className="font-bold tabular-nums text-ink">
                 <span className="sr-only">{n}</span>
-                {/* 00 から数え上げる(数字は CSS の counter で出す) */}
+                {/* 0 から数え上げる(数字は CSS の counter で出す) */}
                 <span aria-hidden="true" className="count" style={{ "--to": n, ...d(1250 + i * 120) } as Vars} />
+                {unit}
               </dd>
             </div>
           ))}

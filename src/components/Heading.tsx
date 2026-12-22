@@ -1,15 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { delay as d, type Vars } from "@/lib/motion";
+import { navItems } from "@/lib/site";
 import { StageMotion } from "./Motion";
-import { Annot, ArrowLine, StackPhoto, Tri, type PhotoName } from "./Poster";
+import { Arrow, StackPhoto, type PhotoName } from "./Poster";
 
-// 奥行き(globals.css の .depth)。写真と、その手前に浮かせる英字
+// 奥行き(globals.css の .depth)。写真と、その手前に浮かせるページ名
 const BUILDING: Vars = { "--depth": 0.35, "--drift": 1.5 };
 const WORD: Vars = { "--depth": 0.9, "--drift": -1.5 };
-/** "WORKS" → "Works"、"JOIN US" → "Join us" */
-const sentence = (en: string) => en.charAt(0) + en.slice(1).toLowerCase();
-
 type Pt = [number, number];
 
 /**
@@ -18,7 +16,7 @@ type Pt = [number, number];
  * film は、そのページの寄りの写真(zoom-*、幅 100 × 高さ 62.5)の中での穴あきパネルの四隅で、黄色いフィルムを貼る位置
  * (scene.py の --zoom に --data を付けて書き出した type: "panel" の値。コンクリートの縁は含まない)。
  */
-export const moduleOf: Record<string, { code: string; sign: string; film: Pt[] }> = {
+const moduleOf: Record<string, { code: string; sign: string; film: Pt[] }> = {
   ABOUT: { code: "H08", sign: "CUBE", film: [[31.56, 28.13], [15.02, 24.66], [22.23, 10.36], [38.24, 13.06]] },
   COURSE: { code: "H07", sign: "STAIRS", film: [[31.04, 28.94], [6.67, 22.93], [14.29, 7.97], [38.32, 12.54]] },
   WORKS: { code: "H06", sign: "PLAY", film: [[30.6, 28.89], [17.69, 25.14], [24.69, 10.1], [37.76, 12.82]] },
@@ -28,8 +26,8 @@ export const moduleOf: Record<string, { code: string; sign: string; film: Pt[] }
 };
 
 /**
- * セクションの見出し。「▲ 日本語の名前 ———」の細い行の下に、細い英字を大きく置く。
- * 細い行とリンクは、トップでパネルから飛び出した走者が乗れる足場(data-ledge。PageRun.tsx)
+ * セクションの見出し。日本語を太く大きく置き、英語は横に小さく添える(飾りなので読み上げからは外す)。
+ * 見出しの行とリンクは、トップでパネルから飛び出した走者が乗れる足場(data-ledge。PageRun.tsx)
  */
 export function SectionHead({
   ja,
@@ -39,8 +37,8 @@ export function SectionHead({
   invert = false,
   id,
 }: {
-  /** 細い行に出す日本語の名前(作品、お知らせなど) */
   ja: string;
+  /** 横に小さく添える英語(WORKS、NEWS など) */
   en: string;
   href?: string;
   linkLabel?: string;
@@ -48,55 +46,41 @@ export function SectionHead({
   id?: string;
 }) {
   return (
-    <div className="mb-9">
-      <div data-ledge className={`flex items-center gap-3 ${invert ? "text-white/70" : "text-muted"}`} aria-hidden="true">
-        <Tri className={`size-3 ${invert ? "text-fun-yellow" : "text-ink"}`} />
-        <span className="text-[13px] font-medium tracking-[0.2em]">{ja}</span>
-        <span className="h-px min-w-8 flex-1 bg-current opacity-50" />
-      </div>
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <h2 id={id} className={`poster-word text-6xl sm:text-8xl ${invert ? "text-white" : "text-ink"}`}>
-          {sentence(en)}
-        </h2>
-        {href && (
-          <Link
-            href={href}
-            data-ledge
-            className="hit group relative flex items-center gap-3 px-1 font-mono text-xs font-medium tracking-[0.2em] transition-colors hover:bg-fun-yellow hover:text-on-yellow"
-          >
-            {linkLabel}
-            <ArrowLine length="2.5rem" />
-          </Link>
-        )}
-      </div>
+    <div data-ledge className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <h2 id={id} className={`flex flex-wrap items-baseline gap-x-3.5 text-4xl font-extrabold leading-tight sm:text-5xl ${invert ? "text-white" : "text-ink"}`}>
+        {ja}
+        <span className={`font-label text-lg font-bold tracking-wide sm:text-xl ${invert ? "text-fun-yellow" : "text-muted"}`} aria-hidden="true">
+          {en}
+        </span>
+      </h2>
+      {href && (
+        <Link href={href} data-ledge className="hit group relative flex items-center gap-2 px-1 text-[15px] font-bold underline underline-offset-4 hover:bg-fun-yellow hover:text-on-yellow">
+          {linkLabel}
+          <Arrow />
+        </Link>
+      )}
     </div>
   );
 }
 
-/** ページの中の小見出し。細い英字と、等幅の短い注記 */
-export function SubHead({ children, note, id }: { children: ReactNode; note?: string; id?: string }) {
+/** ページの中の小見出し */
+export function SubHead({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <div className="relative mb-6 flex flex-wrap items-end gap-x-4 gap-y-1 pb-3">
-      <h2 id={id} className="poster-word text-4xl sm:text-5xl">
-        {children}
-      </h2>
-      {note && (
-        <span className="pb-1">
-          <Annot className="text-muted">{note}</Annot>
-        </span>
-      )}
-      <span className="absolute inset-x-0 bottom-0 h-px bg-ink" aria-hidden="true" />
-    </div>
+    <h2 id={id} className="mb-6 border-b-2 border-ink pb-3 text-2xl font-extrabold leading-snug sm:text-3xl">
+      {children}
+    </h2>
   );
 }
 
 /**
  * 各ページのいちばん上の見出し。トップのヒーローと同じ組み方の、背の低い 1 枚。
  * そのページの箱に寄った写真を左上に置き、箱の穴あきパネルに黄色いフィルムを貼って「いまここ」を示す。
+ * ページ名は、メニューと同じ日本語を太く大きく出し、下に英語を小さく添える(site.ts の navItems)。
  * 読み込むと、写真 → フィルム → ページ名 → 説明文の順に出る(ヒーローと同じ動き)。黄色いフィルムと黄色い札は、横から広げずにその場でフェードインする
  */
-export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
+export function PageHeading({ en, lead }: { en: (typeof navItems)[number]["en"]; lead?: ReactNode }) {
   const mod = moduleOf[en];
+  const label = navItems.find((item) => item.en === en)!.label;
   const photo = `zoom-${en.toLowerCase()}` as PhotoName;
 
   return (
@@ -107,15 +91,18 @@ export function PageHeading({ en, lead }: { en: string; lead?: ReactNode }) {
         <polygon className="a-fade" style={d(650)} points={mod.film.map((p) => p.join(",")).join(" ")} fill="var(--color-fun-yellow)" />
       </svg>
 
-      <h1 className="poster-word page-word depth text-ink" style={WORD}>
-        <span className="a-up inline-block" style={d(350)}>
-          {sentence(en)}
+      <h1 className="page-word depth font-extrabold text-ink" style={WORD}>
+        <span className="a-up block" style={d(350)}>
+          {label}
+        </span>
+        <span className="a-fade page-word-en block font-label font-bold text-ink-2" style={d(550)} aria-hidden="true">
+          {en}
         </span>
       </h1>
 
       {lead && (
         <div className="page-copy">
-          <p className="a-rise max-w-md border-l border-ink pl-4 leading-relaxed text-ink-2 lg:text-[clamp(0.95rem,1.2cqw,1.125rem)]" style={d(700)}>
+          <p className="a-rise max-w-xl font-medium leading-relaxed text-ink lg:text-[clamp(1rem,1.3cqw,1.25rem)]" style={d(700)}>
             {lead}
           </p>
         </div>

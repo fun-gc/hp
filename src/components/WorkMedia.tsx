@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { playLinkEn } from "@/lib/en";
 import type { Work } from "@/lib/schema";
 import { workPoster } from "@/lib/work";
 
@@ -13,7 +12,7 @@ export function Thumb({ work, large = false }: { work: Work; large?: boolean }) 
   if (large) return <LargeThumb work={work} />;
   const src = workPoster(work);
   if (!src) {
-    return <span className="absolute inset-0 grid place-items-center font-poster text-[clamp(0.8rem,14cqi,1.9rem)] font-light tracking-widest text-white/40">NO IMAGE</span>;
+    return <span className="absolute inset-0 grid place-items-center text-[clamp(0.75rem,7cqi,1.25rem)] font-bold text-white/60">画像なし</span>;
   }
   if (!work.thumbnail) {
     return <img src={src} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]" />;
@@ -83,7 +82,7 @@ export function WorkTags({ work }: { work: Work }) {
     <div className="flex flex-wrap gap-2 text-[13px]">
       {work.event && <span className="bg-ink px-2 py-0.5 font-bold text-white">{work.event}</span>}
       {work.tags.map((t) => (
-        <span key={t} className="border border-ink/30 px-2 py-0.5 font-mono text-xs text-muted">
+        <span key={t} className="border border-ink/30 px-2 py-0.5 text-muted">
           {t}
         </span>
       ))}
@@ -94,16 +93,14 @@ export function WorkTags({ work }: { work: Work }) {
 /** 遊べる場所へのボタン */
 export function PlayLink({ work, className = "" }: { work: Work; className?: string }) {
   if (!work.playUrl) return null;
-  const play = playLinkEn(work);
   return (
     <a
       href={work.playUrl}
       target="_blank"
       rel="noreferrer"
-      className={`press inline-flex min-h-11 w-fit items-center gap-3 bg-ink px-4 py-2 font-mono text-xs font-medium tracking-[0.16em] text-white transition-colors hover:bg-fun-yellow hover:text-on-yellow ${className}`}
+      className={`press inline-flex min-h-11 w-fit items-center gap-2 bg-ink px-5 py-2.5 text-[15px] font-bold text-white transition-colors hover:bg-fun-yellow hover:text-on-yellow ${className}`}
     >
-      {play.verb}
-      {play.host && <span className="font-normal opacity-70">{play.host}</span>}
+      {work.playLabel ?? "遊ぶ"}
       <span aria-hidden="true">↗</span>
     </a>
   );

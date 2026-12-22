@@ -3,7 +3,6 @@
 // 編集画面(/admin)。FUNGC の Discord サーバーのメンバーが Discord でログインして、お知らせ・予定・メンバー・作品を編集する。
 // 保存した内容は、編集した人ごとの PR(ブランチ edit/<DiscordのユーザーID>)に積まれ、運営がマージするとサイトに出る(docs/admin.md)。
 import { useCallback, useEffect, useState } from "react";
-import { Annot, Tri } from "@/components/Poster";
 import { api, ApiError, type AdminUser, type Pull, type SaveRequest, type Snapshot } from "./api";
 import { buttonClass } from "./fields";
 import { MemberEditor } from "./MemberEditor";
@@ -26,10 +25,10 @@ const LOGIN_ERRORS: Record<string, string> = {
 };
 
 const TABS = [
-  { id: "news", ja: "お知らせ", en: "NEWS" },
-  { id: "schedule", ja: "予定", en: "SCHEDULE" },
-  { id: "members", ja: "メンバー", en: "MEMBERS" },
-  { id: "works", ja: "作品", en: "WORKS" },
+  { id: "news", ja: "お知らせ" },
+  { id: "schedule", ja: "予定" },
+  { id: "members", ja: "メンバー" },
+  { id: "works", ja: "作品" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -52,16 +51,10 @@ export function AdminApp() {
   return (
     <div className="wrap py-14 sm:py-20">
       <div className="mb-12">
-        <div className="flex items-center gap-3 text-muted" aria-hidden="true">
-          <Tri className="size-3 text-ink" />
-          <span className="text-xs font-medium tracking-[0.2em]">編集画面</span>
-          <span className="h-px min-w-8 flex-1 bg-current opacity-50" />
-          <Annot>MEMBERS ONLY</Annot>
-        </div>
-        <h1 className="poster-word mt-3 text-6xl sm:text-8xl">Admin</h1>
+        <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">編集画面</h1>
       </div>
 
-      {phase.kind === "loading" && <p className="font-mono text-sm text-muted">LOADING…</p>}
+      {phase.kind === "loading" && <p className="text-sm text-muted">読み込み中…</p>}
       {phase.kind === "offline" && (
         <div className="max-w-2xl space-y-3 border-l-4 border-fun-red-ink bg-white/60 px-5 py-4">
           <p className="font-bold">編集画面の API につながりませんでした。</p>
@@ -89,7 +82,7 @@ function Login({ error }: { error: string | null }) {
       )}
       {/* API へのリンクなので、ページを移るふつうのリンクにする(next/link は使わない) */}
       <a href="/api/admin/login" className={buttonClass.primary}>
-        DISCORD でログイン
+        Discord でログイン
       </a>
       <p className="text-xs leading-relaxed text-muted">Discord から受け取るのは、ユーザー名・表示名・アイコンだけです。ログインは 7 日間続きます。</p>
     </section>
@@ -174,7 +167,7 @@ function Editor({ user, missing, onLogout }: { user: AdminUser; missing: string[
           <p className="font-mono text-xs text-muted">@{user.username}</p>
         </div>
         <button type="button" onClick={logout} className={buttonClass.secondary}>
-          LOGOUT
+          ログアウト
         </button>
       </div>
 
@@ -199,7 +192,6 @@ function Editor({ user, missing, onLogout }: { user: AdminUser; missing: string[
             }`}
           >
             <span className="font-bold">{t.ja}</span>
-            <span className="font-mono text-[10px] tracking-[0.18em] text-muted">{t.en}</span>
           </button>
         ))}
       </div>
@@ -232,7 +224,7 @@ function Editor({ user, missing, onLogout }: { user: AdminUser; missing: string[
           </button>
         </div>
       )}
-      {!snapshot && !loadError && <p className="font-mono text-sm text-muted">LOADING…</p>}
+      {!snapshot && !loadError && <p className="text-sm text-muted">読み込み中…</p>}
 
       {snapshot && (
         <div role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.ja}>
@@ -252,7 +244,7 @@ function PullStatus({ pull }: { pull: Pull }) {
   }
   return (
     <p className="text-sm leading-relaxed">
-      <span className="hl mr-2 px-1 font-mono text-xs">PENDING</span>
+      <span className="hl mr-2 px-1 text-xs font-bold">確認待ち</span>
       あなたの変更は運営の確認待ちです(
       <a href={pull.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:bg-fun-yellow">
         PR #{pull.number}

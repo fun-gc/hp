@@ -54,11 +54,12 @@ export function WorkTimeline({ works, className = "" }: { works: Work[]; classNa
                   onClick={() => jump(y)}
                   aria-current={on || undefined}
                   aria-label={`${y}年度の作品へ移る`}
-                  className={`flex h-13 cursor-pointer items-center px-2 font-poster font-light lining-nums tabular-nums tracking-tight transition-[font-size,color] duration-300 ${
-                    on ? "text-4xl text-ink" : "text-lg text-muted"
+                  className={`flex h-13 cursor-pointer items-center px-2 font-extrabold tabular-nums transition-[font-size,color] duration-300 ${
+                    on ? "text-2xl text-ink" : "text-base text-muted"
                   }`}
                 >
                   {y}
+                  {on && <span className="ml-0.5 text-sm">年度</span>}
                 </button>
               </li>
             );
