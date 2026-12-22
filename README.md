@@ -20,6 +20,7 @@
 | `content/medals.json` | メダルの定義(条件は運用を見て決める) |
 | `src/app/` | 各ページ |
 | `src/components/` | 部品(ロゴ、カレンダー、カードなど) |
+| `src/lib/font-subset.mjs` | 日本語フォントを使う文字だけに絞る処理。ビルドの最初に動き、`src/app/fonts/generated/` に書き出す(リポジトリには入れない) |
 | `src/lib/site.ts` | 連絡先やリンクなど、サイト全体の設定 |
 | `bot/` | Discord Bot(`bot/calendar/` は募集チャンネルの予定の読み込み、`bot/members/` は `/profile` コマンド)と、編集画面の API(`bot/admin/`) |
 | `functions/` | Cloudflare Pages Functions。`/api/discord`(`/profile`)と `/api/admin/*`(編集画面)の受け口 |
