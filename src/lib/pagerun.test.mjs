@@ -55,7 +55,7 @@ test("画面の端で向きを変える", () => {
   assert.ok(game.x <= BOUNDS.w - game.width / 2);
 });
 
-test("作品カードに乗ると集めたことになり、ゴールに乗るとクリアで時間が止まる", () => {
+test("作品に乗ると集めたことになり、ゴールに乗るとクリアで時間が止まる", () => {
   const game = dropAt(400, 100, [ledge(1, 300, 200, 200, "card"), ledge(2, 0, 300, 800, "goal")]);
   const landed = [];
   game.onLand = (l) => landed.push(l.id);

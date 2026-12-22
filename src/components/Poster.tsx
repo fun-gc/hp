@@ -125,28 +125,6 @@ export function ArrowLine({ className = "", length = "3rem" }: { className?: str
   );
 }
 
-/** 点の格子 */
-export function DotGrid({ cols = 6, rows = 4, gap = 8, className = "" }: { cols?: number; rows?: number; gap?: number; className?: string }) {
-  return (
-    <svg viewBox={`0 0 ${cols * gap} ${rows * gap}`} className={className} aria-hidden="true" style={{ width: cols * gap, height: rows * gap }}>
-      {Array.from({ length: cols * rows }, (_, i) => (
-        <circle key={i} cx={(i % cols) * gap + gap / 2} cy={Math.floor(i / cols) * gap + gap / 2} r={1.25} fill="currentColor" />
-      ))}
-    </svg>
-  );
-}
-
-/** 「//////」の並び */
-export function Slashes({ count = 6, className = "" }: { count?: number; className?: string }) {
-  return (
-    <span aria-hidden="true" className={`flex gap-[7px] ${className}`}>
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="block h-5 w-[2.5px] -skew-x-[30deg] bg-current" />
-      ))}
-    </span>
-  );
-}
-
 /** 「>>>」を縦に積んだ山形の印 */
 export function Chevrons({ count = 3, className = "w-5" }: { count?: number; className?: string }) {
   return (
