@@ -35,6 +35,7 @@
   --font-label: var(--font-barlow), sans-serif;
   /* 幾何学的な英字。ロゴの文字と、トップのヒーロー(黄色い FUNGC と press any button)にだけ使う。見出しや本文は日本語の --font-sans */
   --font-poster: var(--font-raleway), sans-serif;
+  --font-poster-italic: var(--font-raleway-italic), sans-serif;
   /* 等幅。ミニゲームの表示、コードにだけ使う */
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
@@ -147,12 +148,9 @@ h3 {
   }
 }
 
-/* 奥行き。ヒーローの中で、カーソルの位置(--px, --py: -1〜1)とスクロールの進み(--s: 0〜1)に合わせて、
-   層ごとに少しずつ違う量だけ動かす(StageMotion が舞台に値を入れる)。--depth はカーソル、--drift はスクロールへの効き方 */
-.depth {
-  translate: calc(var(--px, 0) * var(--depth, 0) * 1cqw)
-    calc((var(--py, 0) * var(--depth, 0) * 0.6 + var(--s, 0) * var(--drift, 0)) * 1cqw);
-}
+/* 奥行き。舞台の中の層(.depth)を、カーソルの位置とスクロールの進みに合わせて、層ごとに少しずつ違う量だけ動かす。
+   動かす量は、層の style に書いた --depth(カーソルへの効き方)と --drift(スクロールへの効き方)から StageMotion が計算して、
+   translate に直接入れる。毎コマ変わる値を CSS 変数で渡すと、計算し直す範囲が広がって重くなるので使わない */
 
 /* トップのヒーロー(HomeHero)。狭い画面では、建物の写真の下を霧に溶かし、その下に見出しと本文を流す。
    広い画面では横長の 1 枚にして、見出しと本文を右下の空に置く */
@@ -328,8 +326,9 @@ h3 {
     visibility 0s 0.15s,
     translate 0.35s;
 }
+/* StageMotion が style に入れた値より優先する */
 .hero:is([data-play="in"], [data-play="on"]) .depth {
-  translate: 0 0;
+  translate: 0 0 !important;
 }
 
 /* ---- パネルから飛び出した走者が、ページの上を走る(PageRun) ----
@@ -484,11 +483,12 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 }
 
 /* 読み進めるにつれて日が暮れる区画(Dusk)。色は Dusk が --dusk に入れる。
-   ホイールで飛び飛びに送っても、また文字の白黒が切り替わるところでも、色がなめらかにつながるように遷移を付ける */
+   ホイールで飛び飛びに送っても、また文字の白黒が切り替わるところでも、色がなめらかにつながるように遷移を付ける。
+   使うのは .dusk の背景だけなので、子には受け継がせない(受け継がせると、送るたびに中の要素を全部計算し直して重い) */
 @property --dusk {
   syntax: "<color>";
   initial-value: #dde1e5;
-  inherits: true;
+  inherits: false;
 }
 .dusk {
   background: var(--dusk);
@@ -981,7 +981,7 @@ a:hover > .arrow-line {
     animation: none;
   }
   .depth {
-    translate: none;
+    translate: none !important;
   }
   .arrow-line,
   .sweep,

@@ -3,6 +3,8 @@ import { Barlow, IBM_Plex_Mono, Raleway } from "next/font/google";
 import localFont from "next/font/local";
 // 日本語フォントは next/font/google だと Cloudflare のビルドで失敗するため、npm パッケージから自前で配信する
 import "@fontsource-variable/noto-sans-jp";
+// 使う文字だけに絞った写し(ビルドの最初に src/lib/font-subset.mjs が作る)。同じ文字は、後ろに書いたこちらが使われる
+import "./fonts/generated/noto-sans-jp.css";
 import { NowBanner } from "@/components/NowBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -19,21 +21,31 @@ const barlow = Barlow({
   display: "swap",
 });
 
-// ロゴの文字と、ヒーローの黄色い FUNGC・press any button(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
+// ロゴの文字と、ヒーローの黄色い FUNGC(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
 const raleway = Raleway({
   variable: "--font-raleway",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-// ミニゲームの表示やコードに使う等幅。イタリックが筆記体寄りで、ポスターの「confidential」に近い
+// 同じ書体の斜体。トップの press any button とミニゲームのひとことにしか使わないので、ほかのページで先に読まない
+const ralewayItalic = Raleway({
+  variable: "--font-raleway-italic",
+  subsets: ["latin"],
+  style: "italic",
+  display: "swap",
+  preload: false,
+});
+
+// ミニゲームの表示やコードに使う等幅。イタリックが筆記体寄りで、ポスターの「confidential」に近い。
+// 使うところが限られるので、先に読まない
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   weight: ["400", "500"],
   style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 // ヒーローの黄色い FUNGC に重ねる黒い線だけに使う書体(globals.css の .title-letter::after)。
@@ -68,7 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const upcoming = upcomingEvents(getSchedule());
 
   return (
-    <html lang="ja" data-scroll-behavior="smooth" className={`${raleway.variable} ${barlow.variable} ${plexMono.variable} ${titleOutline.variable} h-full antialiased`}>
+    <html lang="ja" data-scroll-behavior="smooth" className={`${raleway.variable} ${ralewayItalic.variable} ${barlow.variable} ${plexMono.variable} ${titleOutline.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader>
           <NowBanner events={upcoming} />

@@ -29,6 +29,8 @@ const srcSet = (name: PhotoName) => photos[name].map((w) => `/poster/${name}-${w
 /* eslint-disable @next/next/no-img-element -- 静的書き出しなので、幅違いの WebP を srcSet で出し分ける */
 /**
  * narrow を渡すと、狭い画面(lg 未満)ではそちらの写真を使う。どちらか片方しか読み込まれないよう <picture> で出し分ける。
+ * narrow がなくても <picture> で包む。裸の <img> で fetchPriority を high にすると、React が写真の先読みの指示をページのデータに書き込み、
+ * そのページへのリンクが画面に見えただけで(Next.js の先読み)、まだ開いていないページの写真まで読んでしまうため。
  * 置き方(位置と大きさ)は className の側で、画面の幅ごとに決める
  */
 export function StackPhoto({
@@ -64,10 +66,9 @@ export function StackPhoto({
       style={style}
     />
   );
-  if (!narrow) return img;
   return (
     <picture>
-      <source media="(min-width: 64rem)" srcSet={srcSet(name)} sizes={sizes} />
+      {narrow && <source media="(min-width: 64rem)" srcSet={srcSet(name)} sizes={sizes} />}
       {img}
     </picture>
   );
