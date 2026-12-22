@@ -6,7 +6,6 @@ import { HomeHero } from "@/components/HomeHero";
 import { NightStage } from "@/components/NightStage";
 import { Annot, ArrowLine, Tri } from "@/components/Poster";
 import { WorkTiles } from "@/components/WorkTiles";
-import { WorkTimeline } from "@/components/WorkTimeline";
 import { getMemberCount, getNews, getSchedule, getWorks } from "@/lib/content";
 import { upcomingEvents } from "@/lib/date";
 import { eventKindEn, monthsEn } from "@/lib/en";
@@ -24,11 +23,10 @@ export default function Home() {
       {/* ここから夜の建物までは、読み進めるにつれて背景が暮れていく。
           data-ledge は、パネルから飛び出した走者が乗れる足場(PageRun.tsx)。下の HOW TO JOIN がゴール */}
       <Dusk>
-        {/* ---- 作品。広い画面ではタイル、狭い画面では年度の帯の付いた一覧 ---- */}
+        {/* ---- 作品 ---- */}
         <section className="wrap pt-20" aria-labelledby="home-works">
           <SectionHead ja="作品" en="WORKS" href="/works/" linkLabel="ALL WORKS" id="home-works" />
-          <WorkTiles works={works} className="max-lg:hidden" />
-          <WorkTimeline works={works} className="lg:hidden" />
+          <WorkTiles works={works} />
         </section>
 
         {/* ---- 予定とお知らせ ---- */}

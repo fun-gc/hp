@@ -7,11 +7,11 @@ import { workFiscalYear } from "@/lib/work";
 import { PlayLink, Screen, Thumb, WorkTags } from "./WorkMedia";
 
 /**
- * トップの作品(広い画面)。画像を大小のタイルで、すき間なく敷き詰める(大きさの決め方は src/lib/tiles.ts、組み方は globals.css の .tiles)。
- * 押すと、動画と説明の窓が開く。狭い画面では、代わりに WorkTimeline を出す。
+ * トップの作品。画像を大小のタイルで、すき間なく敷き詰める(大きさの決め方は src/lib/tiles.ts、組み方は globals.css の .tiles)。
+ * 押すと、動画と説明の窓が開く。
  * どのタイルも、パネルから飛び出した走者が集める足場になる(data-ledge="card"。PageRun.tsx)
  */
-export function WorkTiles({ works, className = "" }: { works: Work[]; className?: string }) {
+export function WorkTiles({ works }: { works: Work[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number>();
   const sizes = tileSizes(works.length);
@@ -22,7 +22,7 @@ export function WorkTiles({ works, className = "" }: { works: Work[]; className?
   };
 
   return (
-    <div className={`tiles-box ${className}`}>
+    <div className="tiles-box">
       <ul className="tiles">
         {works.map((w, i) => {
           const big = Boolean(sizes[i]);
@@ -35,9 +35,9 @@ export function WorkTiles({ works, className = "" }: { works: Work[]; className?
                 className="day group relative block size-full cursor-pointer overflow-hidden bg-ink text-left text-white transition-shadow duration-200 [container-type:inline-size]"
               >
                 <Thumb work={w} large={big} />
-                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/75 to-transparent px-4 pb-3.5 pt-10">
-                  <span className="block font-mono text-[13px] text-white/75">{workFiscalYear(w)}年度</span>
-                  <span className={`line-clamp-2 font-extrabold leading-snug ${big ? "text-3xl" : ""}`}>{w.title}</span>
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/75 to-transparent px-3 pb-2.5 pt-10 lg:px-4 lg:pb-3.5">
+                  <span className="block font-mono text-xs text-white/75 lg:text-[13px]">{workFiscalYear(w)}年度</span>
+                  <span className={`line-clamp-2 font-extrabold leading-snug ${big ? "text-xl lg:text-3xl" : "text-[13px] lg:text-base"}`}>{w.title}</span>
                 </span>
                 <span className="absolute inset-0 border-fun-yellow transition-[border-width] duration-150 group-hover:border-4 group-focus-visible:border-4" aria-hidden="true" />
               </button>
@@ -61,7 +61,7 @@ export function WorkTiles({ works, className = "" }: { works: Work[]; className?
         {work && (
           <>
             <Screen key={work.slug} work={work} large />
-            <div className="grid grid-cols-[2fr_3fr] gap-8 p-7">
+            <div className="grid gap-4 p-5 sm:p-7 lg:grid-cols-[2fr_3fr] lg:gap-8">
               <div className="space-y-3">
                 <WorkTags work={work} />
                 <h3 className="text-2xl font-extrabold leading-snug">{work.title}</h3>

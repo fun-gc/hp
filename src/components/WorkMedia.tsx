@@ -5,7 +5,7 @@ import { playLinkEn } from "@/lib/en";
 import type { Work } from "@/lib/schema";
 import { workPoster } from "@/lib/work";
 
-// 作品を見せる部品。Works ページ(WorkLibrary)とトップ(WorkTiles、WorkTimeline)で使う
+// 作品を見せる部品。トップ(WorkTiles)と Works ページ(WorkLibrary、WorkTimeline)で使う
 
 /* eslint-disable @next/next/no-img-element -- GIF や外部サムネイルをそのまま表示する */
 /** 作品の画像。親に position と大きさが要る。大きく見せるときは large を付ける */
@@ -51,13 +51,12 @@ function LargeThumb({ work }: { work: Work }) {
 /**
  * 16:9 の画面。動画のある作品は、画像を押すとその場で再生する(再生マークは出さない)。押すまで動画は読み込まない。
  * 作品を切り替えて使うときは key を変えて、再生を止める。
- * ledge を付けると、トップでパネルから飛び出した走者が集める足場になる(PageRun.tsx)
  */
-export function Screen({ work, large = false, ledge = false, className = "" }: { work: Work; large?: boolean; ledge?: boolean; className?: string }) {
+export function Screen({ work, large = false, className = "" }: { work: Work; large?: boolean; className?: string }) {
   const [playing, setPlaying] = useState(false);
   const image = <Thumb work={work} large={large} />;
   return (
-    <div data-ledge={ledge ? "card" : undefined} className={`day relative aspect-video overflow-hidden bg-ink [container-type:inline-size] ${className}`}>
+    <div className={`day relative aspect-video overflow-hidden bg-ink [container-type:inline-size] ${className}`}>
       {playing && work.videoPath ? (
         <video className="absolute inset-0 size-full object-contain" controls autoPlay playsInline src={work.videoPath} aria-label={`${work.title} の紹介動画`} />
       ) : playing ? (
@@ -92,8 +91,8 @@ export function WorkTags({ work }: { work: Work }) {
   );
 }
 
-/** 遊べる場所へのボタン。short を付けると、狭い画面で場所の名前を省く */
-export function PlayLink({ work, short = false, ledge = false, className = "" }: { work: Work; short?: boolean; ledge?: boolean; className?: string }) {
+/** 遊べる場所へのボタン */
+export function PlayLink({ work, className = "" }: { work: Work; className?: string }) {
   if (!work.playUrl) return null;
   const play = playLinkEn(work);
   return (
@@ -101,11 +100,10 @@ export function PlayLink({ work, short = false, ledge = false, className = "" }:
       href={work.playUrl}
       target="_blank"
       rel="noreferrer"
-      data-ledge={ledge || undefined}
       className={`press inline-flex min-h-11 w-fit items-center gap-3 bg-ink px-4 py-2 font-mono text-xs font-medium tracking-[0.16em] text-white transition-colors hover:bg-fun-yellow hover:text-on-yellow ${className}`}
     >
       {play.verb}
-      {play.host && <span className={`font-normal opacity-70 ${short ? "max-lg:hidden" : ""}`}>{play.host}</span>}
+      {play.host && <span className="font-normal opacity-70">{play.host}</span>}
       <span aria-hidden="true">↗</span>
     </a>
   );

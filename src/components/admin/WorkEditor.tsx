@@ -185,7 +185,7 @@ function WorkForm({
           value={d.month}
           onChange={(month) => set({ month })}
           options={[{ value: "", label: "なし" }, ...Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: `${i + 1} 月` }))]}
-          hint="新しい順に並び、作品ページは年度(4 月始まり)で区切ります。1〜3 月は前の年度に入ります"
+          hint="新しい順に並び、作品ページに年度(4 月始まり)が出ます。1〜3 月は前の年度に入ります"
         />
         <TextField label="並び順" type="number" value={d.order} onChange={(order) => set({ order })} hint="同じイベントの中で、小さいほど先に出ます" />
       </div>
