@@ -50,3 +50,19 @@ export function LogoMark({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/**
+ * ロゴの横に置く「FUNGC」の文字。ヘッダーとフッターで使う。どの棒も同じ太さで、G と C は正円。
+ * 線の太さは 24、大文字の高さは 100(丸い字だけ、上下に 1.5 はみ出させて大きさをそろえて見せる)
+ */
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 -1.5 462.2 103" className={className} role="img" aria-label="FUNGC" fill="currentColor">
+      <path d="M0 0H66V22H24V41H60V62H24V100H0Z" />
+      <path transform="translate(70)" d="M0 0H24V58.5A17.5 17.5 0 0 0 59 58.5V0H83V59A41.5 41.5 0 0 1 0 59Z" />
+      <path transform="translate(161)" d="M0 100V0H25L61 55V0H85V100H60L24 45V100Z" />
+      <path transform="translate(253)" d="M100.11 33A51.5 51.5 0 1 0 103 50H51.5V71H69.26A27.5 27.5 0 1 1 73.12 33Z" />
+      <path transform="translate(362)" d="M100.11 33A51.5 51.5 0 1 0 100.11 67H73.12A27.5 27.5 0 1 1 73.12 33Z" />
+    </svg>
+  );
+}

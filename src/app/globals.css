@@ -33,9 +33,9 @@
   --font-sans: "Noto Sans JP Variable", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   /* 見出しに添える英語 */
   --font-label: var(--font-barlow), sans-serif;
-  /* 細い英字。トップのヒーロー(Game Creators と黄色い FUNGC)とロゴにだけ使う。見出しや本文は日本語の --font-sans */
+  /* 細い英字。トップのヒーロー(黄色い FUNGC と press any button)にだけ使う。見出しや本文は日本語の --font-sans */
   --font-poster: var(--font-raleway), sans-serif;
-  /* 等幅。ヒーローの注記、ミニゲームの表示、コードにだけ使う */
+  /* 等幅。ミニゲームの表示、コードにだけ使う */
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
@@ -583,14 +583,6 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   -webkit-text-stroke: 1px var(--color-ink);
   transform: translate(0.03em, 0.03em);
   pointer-events: none;
-}
-
-/* ヒーローの細い英字(Game Creators) */
-.poster-word {
-  font-family: var(--font-poster);
-  font-weight: 300;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
 }
 
 /* 写真の上に黄色を重ねる(乗算)。建物の面に黄色いフィルムを貼ったように見える */

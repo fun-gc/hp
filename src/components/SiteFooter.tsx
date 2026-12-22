@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { todayInJapan } from "@/lib/date";
 import { navItems, site } from "@/lib/site";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 
 export function SiteFooter() {
   return (
@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <LogoMark className="size-9" />
-            <span className="font-poster text-2xl font-semibold tracking-[0.14em]">{site.name}</span>
+            <Wordmark className="h-6 w-auto" />
           </div>
           <p className="text-sm leading-relaxed text-white/80">
             {site.university} ゲーム制作サークル

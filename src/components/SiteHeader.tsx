@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { delay } from "@/lib/motion";
 import { navItems, site } from "@/lib/site";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { Arrow } from "./Poster";
 
 const JOIN = "/join/";
@@ -21,7 +21,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href="/" className="logo-spin flex h-11 items-center gap-3" onClick={() => setOpen(false)}>
           <LogoMark className="size-8" />
-          <span className="font-poster text-xl font-semibold tracking-[0.14em]">{site.name}</span>
+          <Wordmark className="h-[1.15rem] w-auto lg:h-5" />
           <span className="hidden border-l border-ink/40 pl-3 text-xs font-bold leading-snug text-ink-2 xl:block">
             {site.university}
             <br />

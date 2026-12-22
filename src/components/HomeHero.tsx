@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { delay as d, type Vars } from "@/lib/motion";
 import { navItems, site } from "@/lib/site";
+import { Cube, cubeCycle } from "./Cube";
 import { StageMotion } from "./Motion";
 import { PanelGame } from "./PanelGame";
-import { Annot, Arrow, ArrowLine, FarShore, StackPhoto } from "./Poster";
+import { Arrow, FarShore, StackPhoto } from "./Poster";
 
 // トップページのヒーロー。1 枚のポスターとして組む:
 //   空と霧の向こうの函館山 → 建物(切り抜き写真)→ 手前の箱だけの写真 → 黄色い大文字 → 注記と線、の順に重ねる。黄色い大文字は、どの箱よりも手前に置く。
@@ -55,6 +56,12 @@ const letters: { ch: string; pos: [number, number, number, number] }[] = [
   { ch: "C", pos: [53.15, 30.8, 76, 73.2] },
 ];
 
+/** 紹介文の代わりに並べる、おもな活動と行き先 */
+const doing = [
+  { label: "Unity の講座", href: "/course/" },
+  { label: "ゲームの展示", href: "/works/" },
+  { label: "チーム開発", href: "/about/#team" },
+];
 
 /**
  * メニューと対応する箱の面。広い画面でカーソルを乗せると黄色いフィルムが乗り、行き先の札が出て、押すとそのページへ移る。
@@ -162,34 +169,42 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
 
       {/* ---- 見出しと本文 ---- */}
       <div className="hero-copy play-out-lg">
-        <div className="a-wipe flex items-center gap-3" style={d(500)}>
-          <span className="whitespace-nowrap border border-ink px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.2em]">GAME DEV</span>
-          <ArrowLine length="2rem" />
-          <Annot className="text-muted">
-            UNITY / COURSE <span className="hidden sm:inline lg:hidden xl:inline">/ EXHIBITION / TEAM</span>
-          </Annot>
-        </div>
-        <h1 id="hero-title" className="poster-word mt-4 text-[15.5cqw] text-ink lg:mt-[1.3cqw] lg:text-[4.9cqw]">
-          <span className="a-up inline-block" style={d(600)}>
-            Game
-          </span>{" "}
-          <br className="lg:hidden" />
-          <span className="a-up inline-block" style={d(710)}>
-            Creators<span className="text-fun-red">.</span>
+        <p className="a-fade font-label text-lg font-bold tracking-wide text-ink-2 lg:text-[clamp(0.95rem,1.35cqw,1.5rem)]" style={d(500)}>
+          {site.fullName.toUpperCase()}
+        </p>
+        <h1 id="hero-title" className="font-extrabold text-ink">
+          <span className="a-up mt-1.5 block text-[5.4cqw] leading-tight lg:mt-[0.5cqw] lg:text-[1.75cqw]" style={d(600)}>
+            {site.university}の
+          </span>
+          <span className="a-up block whitespace-nowrap text-[9.5cqw] leading-tight tracking-[-0.02em] lg:text-[3.35cqw]" style={d(710)}>
+            ゲーム制作サークル
           </span>
         </h1>
-        <p className="a-rise mt-4 max-w-md border-l border-ink pl-4 [word-break:auto-phrase] lg:max-w-none leading-relaxed text-ink-2 lg:mt-[1.5cqw] lg:text-[clamp(0.9rem,1.15cqw,1.125rem)]" style={d(900)}>
-          <span className="block">{site.university}のゲーム制作サークルです。</span>
-          <span className="block">Discord と学内を拠点に、Unity の講座、展示、チーム開発をしています。</span>
+        {/* やっていること。押すと、くわしいページへ移る */}
+        <ul className="a-rise mt-5 grid max-w-md grid-cols-3 border border-ink/50 bg-paper-2 [--color-cube-top:#ccd2d8] lg:mt-[1.4cqw] lg:max-w-none" style={d(900)}>
+          {doing.map((item, i) => (
+            <li key={item.href} className="border-ink/50 not-first:border-l">
+              <Link
+                href={item.href}
+                className="flex h-full min-h-11 flex-col items-center justify-center gap-1.5 px-1 py-3 text-[13px] font-bold transition-colors hover:bg-ink hover:text-white sm:text-[15px] lg:py-[0.8cqw] lg:text-[clamp(0.8rem,1.1cqw,1.125rem)]"
+              >
+                <Cube color={cubeCycle[i]} className="size-6 lg:size-[clamp(1.1rem,1.9cqw,1.9rem)]" />
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="a-rise mt-3 text-[15px] text-ink lg:mt-[0.9cqw] lg:text-[clamp(0.8rem,1.1cqw,1.125rem)]" style={d(980)}>
+          <span className="mr-3 font-bold">活動場所</span>Discord と学内
         </p>
-        <div className="a-rise mt-6 flex flex-wrap items-center gap-3 lg:mt-[1.6cqw]" style={d(1050)}>
+        <div className="a-rise mt-5 flex flex-wrap items-center gap-3 lg:mt-[1.3cqw]" style={d(1050)}>
           {/* いちばん押してほしいボタンなので、ページでただ 1 つの黄色いボタンにする */}
-          <Link href="/join/" className="sweep group flex items-center gap-3 px-6 py-3 text-base font-extrabold text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white">
+          <Link href="/join/" className="sweep group flex items-center gap-3 px-7 py-3.5 text-lg font-extrabold lg:px-[1.7cqw] lg:py-[0.9cqw] lg:text-[clamp(0.95rem,1.25cqw,1.25rem)] text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white">
             入部・見学はこちら
             <Arrow />
           </Link>
         </div>
-        <dl className="a-rise mt-7 flex gap-7 text-ink lg:mt-[1.8cqw] lg:max-xl:hidden" style={d(1200)}>
+        <dl className="a-rise mt-6 flex gap-7 text-ink lg:mt-[1.4cqw] lg:max-xl:hidden" style={d(1200)}>
           {stats.map(([label, n, unit], i) => (
             <div key={label}>
               <dt className="text-[13px] font-bold text-ink-2">{label}</dt>

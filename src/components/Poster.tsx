@@ -1,6 +1,6 @@
-// ポスター風デザインの部品。建築ポスターのように、建物の写真(3D のレンダー)に、等幅の注記・細い線・図形を重ねて使う。
+// ポスター風デザインの部品。建築ポスターのように、建物の写真(3D のレンダー)に、細い線や図形を重ねて使う。
 // 飾りはどれも読み上げから外す(aria-hidden)。
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 
 /**
  * 建物「THE STACK」の切り抜き写真(public/poster/、tools/poster-render/ で生成)。空は透明なので、下の地の色がそのまま空になる。
@@ -95,15 +95,6 @@ export function FarShore({ className = "", style, night = false }: { className?:
 }
 /* eslint-enable @next/next/no-img-element */
 
-/** 等幅の小さな注記 */
-export function Annot({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
-  return (
-    <span aria-hidden="true" className={`font-mono text-[10px] leading-tight tracking-wide sm:text-[11px] ${className}`} style={style}>
-      {children}
-    </span>
-  );
-}
-
 /** 三角形。filled を外すと線だけになる */
 export function Tri({ className = "size-6", filled = true }: { className?: string; filled?: boolean }) {
   return (
@@ -119,15 +110,6 @@ export function Arrow({ className = "size-[1.1em]" }: { className?: string }) {
     <svg viewBox="0 0 20 20" className={`arrow-line shrink-0 ${className}`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2.4}>
       <path d="M2 10h15M11 4l6 6-6 6" />
     </svg>
-  );
-}
-
-/** ヒーローの注記に使う、細い線の矢印。length は CSS の長さ。リンクやボタン(.group)の中に置くと、カーソルが乗ったときに先へ少し進む */
-export function ArrowLine({ className = "", length = "3rem" }: { className?: string; length?: string }) {
-  return (
-    <span aria-hidden="true" className={`arrow-line relative inline-block h-px shrink-0 bg-current align-middle ${className}`} style={{ width: length }}>
-      <span className="absolute -right-px -top-[3px] size-[7px] rotate-45 border-r border-t border-current" />
-    </span>
   );
 }
 

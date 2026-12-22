@@ -19,7 +19,7 @@ const barlow = Barlow({
   display: "swap",
 });
 
-// ヒーローの細い英字とロゴ(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
+// ヒーローの黄色い FUNGC と press any button(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
 const raleway = Raleway({
   variable: "--font-raleway",
   subsets: ["latin"],
@@ -27,7 +27,7 @@ const raleway = Raleway({
   display: "swap",
 });
 
-// 等幅の注記。イタリックが筆記体寄りで、ポスターの「confidential」に近い
+// ミニゲームの表示やコードに使う等幅。イタリックが筆記体寄りで、ポスターの「confidential」に近い
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   weight: ["400", "500"],
