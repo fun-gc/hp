@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { delay as d, type Vars } from "@/lib/motion";
 import { navItems, site } from "@/lib/site";
-import { moduleOf } from "./Heading";
 import { StageMotion } from "./Motion";
 import { PanelGame } from "./PanelGame";
-import { Annot, ArrowLine, FarShore, StackPhoto } from "./Poster";
+import { Annot, Arrow, ArrowLine, FarShore, StackPhoto } from "./Poster";
 
 // トップページのヒーロー。1 枚のポスターとして組む:
 //   空と霧の向こうの函館山 → 建物(切り抜き写真)→ 手前の箱だけの写真 → 黄色い大文字 → 注記と線、の順に重ねる。黄色い大文字は、どの箱よりも手前に置く。
 //   斜体の「press any button」を押すと、カメラが黄色いパネルの正面へ回り込み、パネルでミニゲームが遊べる(PanelGame)。
-//   ボタンの黄色は、いちばん押してほしい JOIN US にだけ使う。
+//   ボタンの黄色は、いちばん押してほしい 入部のボタンにだけ使う。
 //   遊んでいるあいだは、play-out の付いた層を引かせる(play-out-lg は広い画面でだけ。globals.css の「パネルのミニゲーム」)。
 // 中の位置は、舞台(.stage)の幅を 100 とした単位。広い画面は横長(100 × 56.25)、狭い画面は縦長に組み直す。
 //
@@ -84,7 +83,7 @@ function ModuleLinks() {
               style={{ left: `${x0.toFixed(2)}cqw`, top: `${y0.toFixed(2)}cqw`, width: `${w.toFixed(2)}cqw`, height: `${h.toFixed(2)}cqw`, clipPath: `polygon(${clip})`, ...BUILDING }}
             />
             <span data-mod={item.en} className="mod-tag depth" style={{ left: `${cx.toFixed(2)}cqw`, top: `${cy.toFixed(2)}cqw`, ...BUILDING }}>
-              {moduleOf[item.en].code} {item.en} →
+              {item.label} →
             </span>
           </div>
         );
@@ -96,11 +95,11 @@ function ModuleLinks() {
 export function HomeHero({ works, members, upcoming }: { works: number; members: number; upcoming: number }) {
   const desk = place(DESK);
   const mob = place(MOB);
-  // 予定が 1 件もないときは「00」と出さず、UPCOMING ごと外す
-  const stats: [string, number][] = [
-    ["WORKS", works],
-    ["MEMBERS", members],
-    ...(upcoming > 0 ? ([["UPCOMING", upcoming]] as [string, number][]) : []),
+  // 予定が 1 件もないときは「0件」と出さず、項目ごと外す
+  const stats: [string, number, string][] = [
+    ["作品", works, "本"],
+    ["メンバー", members, "人"],
+    ...(upcoming > 0 ? ([["これからの予定", upcoming, "件"]] as [string, number, string][]) : []),
   ];
 
   return (
@@ -185,19 +184,20 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
         </p>
         <div className="a-rise mt-6 flex flex-wrap items-center gap-3 lg:mt-[1.6cqw]" style={d(1050)}>
           {/* いちばん押してほしいボタンなので、ページでただ 1 つの黄色いボタンにする */}
-          <Link href="/join/" className="sweep group flex items-center gap-3 px-6 py-3 font-mono text-sm font-semibold tracking-[0.18em] text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white">
-            JOIN US
-            <ArrowLine length="1.5rem" />
+          <Link href="/join/" className="sweep group flex items-center gap-3 px-6 py-3 text-base font-extrabold text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white">
+            入部・見学はこちら
+            <Arrow />
           </Link>
         </div>
-        <dl className="a-rise mt-7 flex gap-7 font-mono text-ink lg:mt-[1.8cqw] lg:max-xl:hidden" style={d(1200)}>
-          {stats.map(([label, n], i) => (
+        <dl className="a-rise mt-7 flex gap-7 text-ink lg:mt-[1.8cqw] lg:max-xl:hidden" style={d(1200)}>
+          {stats.map(([label, n, unit], i) => (
             <div key={label}>
-              <dt className="text-[11px] tracking-[0.2em] text-muted">{label}</dt>
-              <dd className="font-poster text-4xl font-light leading-none tabular-nums lining-nums lg:text-[clamp(2rem,2.9cqw,2.75rem)]">
+              <dt className="text-[13px] font-bold text-ink-2">{label}</dt>
+              <dd className="mt-1 text-3xl font-extrabold leading-none tabular-nums lg:text-[clamp(1.75rem,2.5cqw,2.5rem)]">
                 <span className="sr-only">{n}</span>
-                {/* 00 から数え上げる(数字は CSS の counter で出す) */}
+                {/* 0 から数え上げる(数字は CSS の counter で出す) */}
                 <span aria-hidden="true" className="count" style={{ "--to": n, ...d(1250 + i * 120) } as Vars} />
+                <span className="ml-0.5 text-sm">{unit}</span>
               </dd>
             </div>
           ))}

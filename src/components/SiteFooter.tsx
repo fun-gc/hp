@@ -12,14 +12,14 @@ export function SiteFooter() {
             <LogoMark className="size-9" />
             <span className="font-poster text-2xl font-semibold tracking-[0.14em]">{site.name}</span>
           </div>
-          <p className="font-mono text-xs leading-relaxed tracking-wider text-white/70">
-            {site.fullName.toUpperCase()}
+          <p className="text-sm leading-relaxed text-white/80">
+            {site.university} ゲーム制作サークル
             <br />
-            {site.universityEn.toUpperCase()}
+            FUNGC({site.fullName})
           </p>
-          <p className="font-mono text-xs tracking-wider text-white/70">
-            CONTACT:{" "}
-            <a href={`mailto:${site.email}`} className="hit relative text-sm underline underline-offset-4 hover:bg-fun-yellow hover:text-ink">
+          <p className="text-sm text-white/80">
+            お問い合わせ:{" "}
+            <a href={`mailto:${site.email}`} className="hit relative underline underline-offset-4 hover:bg-fun-yellow hover:text-ink">
               {site.email}
             </a>
           </p>
@@ -30,15 +30,15 @@ export function SiteFooter() {
           <ul className="grid grid-cols-2 gap-x-12 sm:grid-cols-3">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="group flex min-h-11 items-center font-mono text-sm tracking-[0.16em] text-white/85 hover:text-white">
-                  <span className="px-0.5 transition-colors group-hover:bg-fun-yellow group-hover:text-ink">{item.en}</span>
+                <Link href={item.href} className="group flex min-h-11 items-center text-[15px] font-bold text-white/90 hover:text-white">
+                  <span className="px-0.5 transition-colors group-hover:bg-fun-yellow group-hover:text-ink">{item.label}</span>
                 </Link>
               </li>
             ))}
             <li>
-              <a href={site.social.x} className="flex min-h-11 items-center gap-2 font-mono text-sm tracking-[0.16em] text-white/85 hover:text-white" target="_blank" rel="noreferrer">
+              <a href={site.social.x} className="flex min-h-11 items-center gap-2 text-[15px] font-bold text-white/90 hover:text-white" target="_blank" rel="noreferrer">
                 X
-                <span className="text-xs text-white/40" aria-hidden="true">
+                <span className="text-xs text-white/60" aria-hidden="true">
                   ↗
                 </span>
               </a>
@@ -46,12 +46,12 @@ export function SiteFooter() {
             <li>
               <a
                 href={site.social.github}
-                className="flex min-h-11 items-center gap-2 font-mono text-sm tracking-[0.16em] text-white/85 hover:text-white"
+                className="flex min-h-11 items-center gap-2 text-[15px] font-bold text-white/90 hover:text-white"
                 target="_blank"
                 rel="noreferrer"
               >
-                GITHUB
-                <span className="text-xs text-white/40" aria-hidden="true">
+                GitHub
+                <span className="text-xs text-white/60" aria-hidden="true">
                   ↗
                 </span>
               </a>
@@ -61,7 +61,7 @@ export function SiteFooter() {
       </div>
 
       <div className="relative border-t border-white/15">
-        <p className="wrap py-4 font-mono text-xs tracking-[0.15em] text-white/50">© {todayInJapan().slice(0, 4)} FUNGC</p>
+        <p className="wrap py-4 text-xs text-white/60">© {todayInJapan().slice(0, 4)} FUNGC</p>
       </div>
     </footer>
   );

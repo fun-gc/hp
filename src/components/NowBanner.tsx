@@ -56,7 +56,7 @@ export function NowBanner({ events }: { events: ScheduleEvent[] }) {
   const live = now ? events.filter((e) => isLive(e, now)) : [];
   if (!live.length) return null;
 
-  const messages = live.map((e) => `LIVE NOW${e.place ? ` @ ${e.place}` : ""} — ${e.title}`);
+  const messages = live.map((e) => `${e.title}${e.place ? `(${e.place})` : ""}`);
   // 画面の幅より長くなるよう同じ並びを繰り返し、半分の位置まで流して継ぎ目なくループさせる
   const repeat = Math.max(2, Math.ceil(120 / messages.join("").length));
   const group = Array.from({ length: repeat }, () => messages).flat();
@@ -65,13 +65,13 @@ export function NowBanner({ events }: { events: ScheduleEvent[] }) {
   return (
     <div data-now className="flex h-9 items-stretch overflow-hidden bg-ink text-sm font-bold text-paper">
       <p className="sr-only" role="status">
-        {messages.join(" / ")}
+        開催中: {messages.join(" / ")}
       </p>
       <span
-        className="relative z-10 flex shrink-0 items-center bg-fun-yellow pr-6 pl-4 font-mono font-medium tracking-[0.2em] text-ink [clip-path:polygon(0_0,100%_0,calc(100%-12px)_100%,0_100%)] sm:pl-6"
+        className="relative z-10 flex shrink-0 items-center bg-fun-yellow pr-6 pl-4 font-extrabold text-ink [clip-path:polygon(0_0,100%_0,calc(100%-12px)_100%,0_100%)] sm:pl-6"
         aria-hidden
       >
-        NOW
+        開催中
       </span>
       <div className="relative min-w-0 flex-1 overflow-hidden" aria-hidden>
         <div className="marquee flex h-full w-max items-center" style={{ animationDuration: duration }}>

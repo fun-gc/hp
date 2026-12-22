@@ -51,7 +51,7 @@ export function getMembers(): Member[] {
 }
 
 /**
- * トップの MEMBERS に出す人数。Discord サーバーの参加人数(アプリを除く)を、ビルドの最初に数えて
+ * トップの「メンバー」に出す人数。Discord サーバーの参加人数(アプリを除く)を、ビルドの最初に数えて
  * content/discord-stats.json に書いておく(bot/members/count.mjs)。数えられなかったときは、メンバー欄に載っている人数を出す
  */
 export function getMemberCount(): number {

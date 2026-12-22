@@ -16,3 +16,16 @@ export function upcomingEvents<T extends { date: string }>(events: T[], now: Dat
   const today = todayInJapan(now);
   return events.filter((e) => e.date >= today);
 }
+
+export const weekdays = ["日", "月", "火", "水", "木", "金", "土"] as const;
+
+/** 予定の日付("YYYY-MM-DD")を「10月21日(水)」にする */
+export function monthDay(date: string): string {
+  const [, m, d] = date.split("-").map(Number);
+  return `${m}月${d}日(${weekdays[new Date(`${date}T00:00:00Z`).getUTCDay()]})`;
+}
+
+/** お知らせの日付を「2026年10月21日」にする(Markdown の date は UTC の 0 時として読まれる) */
+export function fullDate(date: Date): string {
+  return `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日`;
+}

@@ -14,7 +14,7 @@
 | --- | --- |
 | `render.sh` | ヒーローと同じカメラで、建物を 2 倍の 4800 × 2800 にレンダーし直す。H05 のパネルの穴を全部開けた絵と閉じた絵もつくる |
 | `compose.py` | 背景の 1 枚を組む。空のグラデーション → 函館山 → 建物の写真の順に重ね、H05 のパネルに「MIRAIVE 2027」と鍋のドット絵を出し、黄色いフィルムを乗算で貼る |
-| `fonts.py` | LINE Seed JP を太さごとに 1 つの WOFF2 にまとめる(キャンバスにはフォントを 1 つずつ上げるため) |
+| `fonts.py` | LINE Seed JP を太さごとに 1 つの WOFF2 にまとめる(サイトでは使わなくなったので、先に `npm install --no-save @fontsource/line-seed-jp@5.3.1` で入れる。キャンバスにはフォントを 1 つずつ上げるため) |
 | `outline.py` | 黄色い FUNGC の黒い縁取りを、字の形の SVG パスにする |
 | `Main.dc.html` | ポスターの文字と線。キャンバスの書式(`.dc.html`)のまま |
 | `shot.mjs` | `Main.dc.html` を手元の Chromium で描き、PNG と A1 の PDF にする |

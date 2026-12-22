@@ -36,7 +36,7 @@ export function WorkTiles({ works }: { works: Work[] }) {
               >
                 <Thumb work={w} large={big} />
                 <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/75 to-transparent px-3 pb-2.5 pt-10 lg:px-4 lg:pb-3.5">
-                  <span className="block font-mono text-xs text-white/75 lg:text-[13px]">{workFiscalYear(w)}年度</span>
+                  <span className="block text-xs font-bold text-white/85 lg:text-[13px]">{workFiscalYear(w)}年度</span>
                   <span className={`line-clamp-2 font-extrabold leading-snug ${big ? "text-xl lg:text-3xl" : "text-[13px] lg:text-base"}`}>{w.title}</span>
                 </span>
                 <span className="absolute inset-0 border-fun-yellow transition-[border-width] duration-150 group-hover:border-4 group-focus-visible:border-4" aria-hidden="true" />

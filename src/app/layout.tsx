@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Raleway } from "next/font/google";
+import { Barlow, IBM_Plex_Mono, Raleway } from "next/font/google";
 import localFont from "next/font/local";
 // 日本語フォントは next/font/google だと Cloudflare のビルドで失敗するため、npm パッケージから自前で配信する
-import "@fontsource/line-seed-jp/400.css";
-import "@fontsource/line-seed-jp/700.css";
-import "@fontsource/line-seed-jp/800.css";
+import "@fontsource-variable/noto-sans-jp";
 import { NowBanner } from "@/components/NowBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -13,7 +11,15 @@ import { upcomingEvents } from "@/lib/date";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// 大きく置く細い英字(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
+// 見出しの横に小さく添える英語(WORKS、NEWS など)。道路標識のような、まっすぐで読みやすい書体
+const barlow = Barlow({
+  variable: "--font-barlow",
+  weight: "700",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// ヒーローの細い英字とロゴ(幾何学的なサンセリフ)。元にしたポスターの「Resolution」「lost in time」に近い書体
 const raleway = Raleway({
   variable: "--font-raleway",
   subsets: ["latin"],
@@ -62,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const upcoming = upcomingEvents(getSchedule());
 
   return (
-    <html lang="ja" data-scroll-behavior="smooth" className={`${raleway.variable} ${plexMono.variable} ${titleOutline.variable} h-full antialiased`}>
+    <html lang="ja" data-scroll-behavior="smooth" className={`${raleway.variable} ${barlow.variable} ${plexMono.variable} ${titleOutline.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader>
           <NowBanner events={upcoming} />

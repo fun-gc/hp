@@ -276,7 +276,7 @@ export function PageRun({ start, onEnd }: { start: Start; onEnd: () => void }) {
       {!result && (
         <div
           role="application"
-          aria-label="PAGE RUN。ページの上を走って、下の HOW TO JOIN のボタンに着地するとクリアです。スペースキーで跳び、左右の矢印キーで向きを変え、下の矢印キーで足場を下ります。Esc キーで終わります"
+          aria-label="PAGE RUN。ページの上を走って、下の「入部案内を見る」のボタンに着地するとクリアです。スペースキーで跳び、左右の矢印キーで向きを変え、下の矢印キーで足場を下ります。Esc キーで終わります"
           tabIndex={-1}
           onPointerDown={press}
           className="fixed inset-0 z-46 cursor-pointer touch-none select-none outline-none"

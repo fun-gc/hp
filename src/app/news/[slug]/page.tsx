@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Annot, Tri } from "@/components/Poster";
 import { getNews } from "@/lib/content";
+import { fullDate } from "@/lib/date";
 
 export const dynamicParams = false;
 
@@ -24,18 +24,15 @@ export default async function NewsArticle({ params }: PageProps<"/news/[slug]">)
   return (
     <article className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
       <header className="mb-10 border-b border-ink pb-8">
-        <p className="flex items-center gap-3 text-muted">
-          <Tri className="size-3 text-ink" />
-          <Annot>H04 — NEWS</Annot>
-          <span className="h-px flex-1 bg-current opacity-50" aria-hidden="true" />
-          <span className="font-mono text-sm">{item.date.toISOString().slice(0, 10).replaceAll("-", ".")}</span>
+        <p className="font-bold text-muted">
+          お知らせ<span className="ml-4 font-normal tabular-nums">{fullDate(item.date)}</span>
         </p>
-        <h1 className="mt-6 text-3xl font-extrabold leading-snug sm:text-4xl">{item.title}</h1>
+        <h1 className="mt-4 text-3xl font-extrabold leading-snug sm:text-4xl">{item.title}</h1>
       </header>
       {/* 本文は content/news の Markdown をビルド時に HTML にしたもの(リポジトリ内の文章だけを表示する) */}
       <div className="prose-fun" dangerouslySetInnerHTML={{ __html: item.html }} />
-      <Link href="/news/" className="hit relative mt-14 inline-block px-1 font-mono text-xs font-medium tracking-[0.2em] hover:bg-fun-yellow">
-        ← ALL NEWS
+      <Link href="/news/" className="hit relative mt-14 inline-block font-bold underline underline-offset-4 hover:bg-fun-yellow">
+        ← お知らせの一覧へ
       </Link>
     </article>
   );

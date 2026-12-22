@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import { delay } from "@/lib/motion";
 import { navItems, site } from "@/lib/site";
 import { LogoMark } from "./Logo";
+import { Arrow } from "./Poster";
 
 const JOIN = "/join/";
 
@@ -21,10 +22,10 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
         <Link href="/" className="logo-spin flex h-11 items-center gap-3" onClick={() => setOpen(false)}>
           <LogoMark className="size-8" />
           <span className="font-poster text-xl font-semibold tracking-[0.14em]">{site.name}</span>
-          <span className="hidden border-l border-ink/40 pl-3 font-mono text-[10px] leading-tight tracking-wider text-muted xl:block" aria-hidden="true">
-            {site.fullName.toUpperCase()}
+          <span className="hidden border-l border-ink/40 pl-3 text-xs font-bold leading-snug text-ink-2 xl:block">
+            {site.university}
             <br />
-            EST. HAKODATE
+            ゲーム制作サークル
           </span>
         </Link>
 
@@ -39,16 +40,16 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
                     href={item.href}
                     data-nav={item.en}
                     aria-current={active ? "page" : undefined}
-                    className={`group flex items-baseline gap-1.5 px-3 py-2 font-mono text-[13px] font-medium tracking-[0.14em] transition-colors ${
+                    className={`group flex items-baseline gap-1.5 px-3 py-2 text-[15px] font-bold transition-colors ${
                       item.href === JOIN
                         ? // 入部案内だけは、いちばん押してほしい行き先なので黄色い札にする
-                          `ml-2 bg-fun-yellow hover:bg-ink hover:text-paper ${active ? "underline decoration-1 underline-offset-[5px]" : ""}`
+                          `ml-2 bg-fun-yellow hover:bg-ink hover:text-paper ${active ? "underline decoration-2 underline-offset-[6px]" : ""}`
                         : active
-                          ? "underline decoration-1 underline-offset-[5px]"
+                          ? "underline decoration-2 underline-offset-[6px]"
                           : "hover:bg-ink hover:text-paper"
                     }`}
                   >
-                    {item.en}
+                    {item.label}
                   </Link>
                 </li>
               );
@@ -57,8 +58,8 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
         </nav>
 
         {/* 狭い画面でも、入部案内だけはメニューを開かずに押せるようにする */}
-        <Link href={JOIN} className="hit press relative ml-auto bg-fun-yellow px-3 py-1.5 font-mono text-xs font-semibold tracking-[0.2em] lg:hidden" onClick={() => setOpen(false)}>
-          JOIN
+        <Link href={JOIN} className="hit press relative ml-auto whitespace-nowrap bg-fun-yellow px-3 py-1.5 text-sm font-extrabold lg:hidden" onClick={() => setOpen(false)}>
+          入部案内
         </Link>
         <button
           type="button"
@@ -68,12 +69,12 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
           aria-label={open ? "メニューを閉じる" : "メニューを開く"}
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="font-mono text-xs font-medium tracking-[0.2em]" aria-hidden="true">
-            {open ? "CLOSE" : "MENU"}
+          <span className="whitespace-nowrap text-sm font-bold max-[359px]:hidden" aria-hidden="true">
+            {open ? "閉じる" : "メニュー"}
           </span>
           <span className="relative block h-3 w-6" aria-hidden="true">
-            <span className={`absolute left-0 h-px w-6 bg-ink transition ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 h-px w-6 bg-ink transition ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+            <span className={`absolute left-0 h-0.5 w-6 bg-ink transition ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-0.5 w-6 bg-ink transition ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
           </span>
         </button>
       </div>
@@ -92,9 +93,10 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className="flex items-baseline justify-between border-b border-ink/20 py-2.5"
+                    className="group flex items-center justify-between border-b border-ink/20 py-3.5"
                   >
-                    <span className={`poster-word px-1 text-4xl capitalize ${active ? "marker" : ""}`}>{item.en.toLowerCase()}</span>
+                    <span className={`px-1 text-xl font-extrabold ${active ? "marker" : ""}`}>{item.label}</span>
+                    <Arrow />
                   </Link>
                 </li>
               );

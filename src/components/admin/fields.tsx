@@ -10,11 +10,11 @@ export const inputClass =
 
 export const buttonClass = {
   primary:
-    "inline-flex items-center gap-2 bg-ink px-5 py-2.5 font-mono text-sm font-medium tracking-[0.14em] text-white transition-colors hover:bg-fun-yellow hover:text-ink disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center gap-2 bg-ink px-5 py-2.5 text-[15px] font-bold text-white transition-colors hover:bg-fun-yellow hover:text-ink disabled:pointer-events-none disabled:opacity-50",
   secondary:
-    "inline-flex items-center gap-2 border border-ink px-4 py-2 font-mono text-xs font-medium tracking-[0.14em] transition-colors hover:bg-ink hover:text-paper disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center gap-2 border border-ink px-4 py-2 text-sm font-bold transition-colors hover:bg-ink hover:text-paper disabled:pointer-events-none disabled:opacity-50",
   danger:
-    "inline-flex items-center gap-2 border border-fun-red-ink px-4 py-2 font-mono text-xs font-medium tracking-[0.14em] text-fun-red-ink transition-colors hover:bg-fun-red-ink hover:text-white disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center gap-2 border border-fun-red-ink px-4 py-2 text-sm font-bold text-fun-red-ink transition-colors hover:bg-fun-red-ink hover:text-white disabled:pointer-events-none disabled:opacity-50",
 };
 
 export function Field({ label, hint, className = "", children }: { label: string; hint?: ReactNode; className?: string; children: ReactNode }) {
@@ -159,10 +159,10 @@ export function MarkdownField({ label, hint, value, onChange }: { label: string;
         <label htmlFor={id} className="text-sm font-bold">
           {label}
         </label>
-        <div className="flex font-mono text-[11px] tracking-[0.14em]" role="group" aria-label="表示の切り替え">
+        <div className="flex text-xs font-bold" role="group" aria-label="表示の切り替え">
           {[
-            [false, "EDIT"],
-            [true, "PREVIEW"],
+            [false, "編集"],
+            [true, "プレビュー"],
           ].map(([on, text]) => (
             <button
               key={String(text)}

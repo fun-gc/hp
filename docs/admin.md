@@ -3,7 +3,7 @@
 FUNGC の Discord サーバーに参加している人は、https://fungc.org/admin/ から Discord でログインして、お知らせ・予定・メンバー・作品を編集できます。保存した内容はすぐには公開されず、編集した人ごとの PR になります。運営が確認してマージすると、サイトに反映されます。
 
 ```
-https://fungc.org/admin/ で「DISCORD でログイン」
+https://fungc.org/admin/ で「Discord でログイン」
    ↓ Discord の許可の画面(受け取るのはユーザー名・表示名・アイコンだけ)
 Cloudflare Pages Functions(functions/api/admin/[[route]].js → bot/admin/)
    ↓ Bot のトークンで FUNGC のサーバーのメンバーかを確かめ、署名したクッキーでログインを 7 日間保つ
@@ -22,7 +22,7 @@ Cloudflare Pages が再ビルド → fungc.org に反映
 
 | タブ | 書き込むファイル | 内容 |
 | --- | --- | --- |
-| お知らせ | `content/news/<日付>-<名前>.md` | 追加・編集・削除。本文は Markdown で、PREVIEW で見た目を確かめられる |
+| お知らせ | `content/news/<日付>-<名前>.md` | 追加・編集・削除。本文は Markdown で、「プレビュー」で見た目を確かめられる |
 | 予定 | `content/schedule.json` | 追加・編集・削除。Discord の募集チャンネルから読んだ予定はここには出ないので、元の投稿を直す |
 | メンバー | `content/members/<DiscordのユーザーID>.json` | 自分やほかの人のプロフィールの追加・編集・削除。作品・メダル・並び順・学年の表示など運営が入れる項目も |
 | 作品 | `content/works/<年>-<名前>.md`、`public/works/` | 追加・編集・削除。サムネイル画像のアップロード、YouTube の URL からの動画 ID の取り出し |
