@@ -63,7 +63,7 @@ export function NowBanner({ events }: { events: ScheduleEvent[] }) {
   const duration = `${Math.max(20, group.join("").length * 0.3)}s`;
 
   return (
-    <div className="flex h-9 items-stretch overflow-hidden bg-ink text-sm font-bold text-paper">
+    <div data-now className="flex h-9 items-stretch overflow-hidden bg-ink text-sm font-bold text-paper">
       <p className="sr-only" role="status">
         {messages.join(" / ")}
       </p>

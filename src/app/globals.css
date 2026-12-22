@@ -23,6 +23,8 @@
   --color-cube-top: #eef0f2;
   --color-cube-left: #a3abb3;
   --color-cube-right: #67727d;
+  /* 黄色い地の上の文字。暗い区画(.dusk)の中でも墨色のまま */
+  --color-on-yellow: #15202a;
   /* 動きの加減速。すっと出て、ゆっくり止まる */
   --ease-poster: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -46,6 +48,14 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* 固定ヘッダーの高さ。その下に貼り付ける帯や画面の位置に使う。開催中の帯(NowBanner)が出ているあいだは、そのぶん高い */
+:root {
+  --header: 4rem;
+}
+:root:has([data-now]) {
+  --header: 6.25rem;
 }
 
 body {
@@ -308,7 +318,7 @@ body {
 }
 
 /* ---- パネルから飛び出した走者が、ページの上を走る(PageRun) ----
-   走者が乗った足場(data-ledge)の上の端に、一瞬だけ黄色い線を引く。乗った作品カードには、ホバーと同じ黄色い影を残す */
+   走者が乗った足場(data-ledge)の上の端に、一瞬だけ黄色い線を引く。乗った作品には、黄色い影を残す */
 [data-run-step] {
   box-shadow: 0 -3px 0 var(--color-fun-yellow);
 }
@@ -452,7 +462,80 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   }
 }
 
-/* 3 列に並べるカード(作品、メンバー)。広い画面では、建物の箱のように 1 列ごとに 1 段ずつ下げる。行が変わっても同じ段差を繰り返す */
+/* 読み進めるにつれて日が暮れる区画(Dusk)。色は Dusk が --dusk に入れる。
+   ホイールで飛び飛びに送っても、また文字の白黒が切り替わるところでも、色がなめらかにつながるように遷移を付ける */
+@property --dusk {
+  syntax: "<color>";
+  initial-value: #dde1e5;
+  inherits: true;
+}
+.dusk {
+  background: var(--dusk);
+  transition: --dusk 0.35s linear;
+}
+/* 夕方は地が濃くなるので、薄い文字も墨色にそろえて読みやすくする。暗くなったら、中の色をまとめて夜のものに入れ替える */
+.dusk {
+  --color-muted: var(--color-ink-2);
+}
+.dusk[data-dark] {
+  --color-ink: #e9edf0;
+  --color-white: #15202a;
+  --color-muted: #c6ced6;
+  color: var(--color-ink);
+}
+/* 作品のタイルと、押すと開く窓は、暗い区画の中でも昼の色のまま */
+.dusk .day {
+  --color-ink: #15202a;
+  --color-white: #fff;
+  --color-muted: #47535f;
+}
+/* 暮れた空から夜の建物へ、写真の切り口を見せずにつなぐ */
+.dusk + .night::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22cqw;
+  background: linear-gradient(#070d15, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+.dusk + .night .night-note {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dusk {
+    transition: none;
+  }
+}
+
+/* トップの作品のタイル(WorkTiles)。1 行は、狭い画面で 2 マス、広い画面で 4 マス。1 マスは 16:9 で、大きいタイルは 2 × 2 マス。
+   最後の行まで埋まるように、大きいタイルの数と場所を src/lib/tiles.ts で決めている */
+.tiles-box {
+  container-type: inline-size;
+}
+.tiles {
+  --cols: 2;
+  --gap: 6px;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqw - var(--gap) * (var(--cols) - 1)) / var(--cols) * 0.5625);
+  grid-auto-flow: dense;
+}
+.tiles > [data-big] {
+  grid-area: span 2 / span 2;
+}
+@media (min-width: 64rem) {
+  .tiles {
+    --cols: 4;
+    --gap: 10px;
+  }
+  .tiles > [data-big="right"] {
+    grid-column: 3 / span 2;
+  }
+}
+
+/* 3 列に並べるカード(メンバー)。広い画面では、建物の箱のように 1 列ごとに 1 段ずつ下げる。行が変わっても同じ段差を繰り返す */
 @media (min-width: 64rem) {
   .steps {
     align-items: start;

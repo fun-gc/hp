@@ -62,9 +62,7 @@ export function SectionHead({
           <Link
             href={href}
             data-ledge
-            className={`hit group relative flex items-center gap-3 px-1 font-mono text-xs font-medium tracking-[0.2em] transition-colors ${
-              invert ? "hover:bg-fun-yellow hover:text-ink" : "hover:bg-fun-yellow"
-            }`}
+            className="hit group relative flex items-center gap-3 px-1 font-mono text-xs font-medium tracking-[0.2em] transition-colors hover:bg-fun-yellow hover:text-on-yellow"
           >
             {linkLabel}
             <ArrowLine length="2.5rem" />

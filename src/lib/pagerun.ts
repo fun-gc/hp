@@ -1,6 +1,6 @@
 // パネルから飛び出した走者が、ページの上を走るゲームの中身(PAGE RUN)。
 // パネルのランゲーム(src/lib/runner.ts)で BREAK_AT 点まで走ると、走者がパネルの右端から跳んで外へ出る。
-// その続きを、ページの見出しや作品カード、お知らせの行を足場にして走り、下の「HOW TO JOIN」のボタンに着地すればクリア。
+// その続きを、ページの見出しや作品、お知らせの行を足場にして走り、下の「HOW TO JOIN」のボタンに着地すればクリア。
 // ここでは画面に触れない。時間を進めて(step)、走者がどこにいるかを決めるだけで、描くのは src/components/PageRun.tsx。
 //
 // 長さの単位は CSS の px で、ページの左上が原点(下向きが +y)。時間は秒。
@@ -11,7 +11,7 @@
 //  コンストラクタ引数の private などの TypeScript だけの書き方は Node で読めない)
 
 export type Rect = { x: number; y: number; w: number; h: number };
-/** ledge: ただの足場、card: 作品カード(乗ると集めたことになる)、goal: ゴール、bounce: 下の端で跳ね返す */
+/** ledge: ただの足場、card: 作品(乗ると集めたことになる)、goal: ゴール、bounce: 下の端で跳ね返す */
 export type LedgeKind = "ledge" | "card" | "goal" | "bounce";
 export type Ledge = Rect & { id: number; kind: LedgeKind };
 export type Legs = "stand" | "a" | "b" | "jump";
@@ -60,7 +60,7 @@ export class PageRun {
   scale: number;
   /** 始めてからの秒数(クリアしたところで止まる) */
   time = 0;
-  /** 乗った作品カード(Ledge の id) */
+  /** 乗った作品(Ledge の id) */
   readonly cards = new Set<number>();
   /** 足場に乗ったときに呼ぶ(乗った足場を光らせたり、カードを集めたりするのに使う) */
   onLand?: (ledge: Ledge) => void;

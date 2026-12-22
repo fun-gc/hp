@@ -7,12 +7,13 @@ import { type Ledge, type LedgeKind, PageRun as Game, type Start } from "@/lib/p
 // パネルから飛び出した走者が、ページの上を走る(PAGE RUN)。中身は src/lib/pagerun.ts。
 // PanelGame が、パネルのランゲームで走者が飛び出したところ(start)を渡して出す。
 //
-// 足場は、ページの中で data-ledge の付いた要素。値で種類を分ける(なし: ただの足場、card: 作品カード、goal: ゴール、
+// 足場は、ページの中で data-ledge の付いた要素。値で種類を分ける(なし: ただの足場、card: 作品のタイル、goal: ゴール、
 // bounce: 要素の下の端をトランポリンにする)。足場は要素の上の端で、上からだけ乗れる。
 // 走者と、ゴールの目印は、画面いっぱいの canvas に描く。走者がいつも画面の少し上に来るように、ページを送る。
 // 遊んでいるあいだは、画面に触れると跳ぶ(ページのリンクは押せない)。クリアすると、ゴールのボタンを押せるようにする。
 
-const BEST_KEY = "fungc:page-run:best";
+// コースの長さが大きく変わったら番号を上げる(前のコースの記録と比べないように)
+const BEST_KEY = "fungc:page-run:best:2";
 const WIDE = "(min-width: 64rem)";
 /** 走者を、画面の上からこの割合のところに置く */
 const CAMERA = 0.42;
@@ -100,7 +101,7 @@ export function PageRun({ start, onEnd }: { start: Start; onEnd: () => void }) {
     game.onLand = (ledge) => {
       const target = elements.get(ledge.id);
       if (target) {
-        // 乗った足場を一瞬光らせる。作品カードは、集めた印を残す
+        // 乗った足場を一瞬光らせる。作品は、集めた印を残す
         target.dataset.runStep = "";
         window.setTimeout(() => delete target.dataset.runStep, 260);
         if (ledge.kind === "card") target.dataset.runGot = "";
@@ -162,11 +163,14 @@ export function PageRun({ start, onEnd }: { start: Start; onEnd: () => void }) {
       ctx.stroke();
     };
 
-    // 夜の建物の上では、走者を黄色で描く
+    // 夜の建物と、日が暮れた区画(Dusk)の上では、走者を黄色で描く
     const nightColor = () => {
-      const night = document.querySelector(".night")?.getBoundingClientRect();
       const y = game.y - window.scrollY - game.height / 2;
-      return night && y > night.top && y < night.bottom ? YELLOW : INK;
+      const dark = [...document.querySelectorAll(".night, .dusk[data-dark]")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return y > r.top && y < r.bottom;
+      });
+      return dark ? YELLOW : INK;
     };
 
     let raf = 0;
