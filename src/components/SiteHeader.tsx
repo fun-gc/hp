@@ -79,7 +79,12 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
       {children}
 
       {open && (
-        <nav id="mobile-menu" className="border-t border-ink/70 lg:hidden" aria-label="メインメニュー">
+        // ページを押し下げず、上にかぶせて開く。後ろの文字と混ざらないよう地は透かさない。画面より長いときは中だけ送る
+        <nav
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header))] overflow-y-auto overscroll-contain border-y border-ink/70 bg-paper lg:hidden"
+          aria-label="メインメニュー"
+        >
           <ul className="wrap pb-4 pt-1">
             {navItems.map((item, i) => {
               const active = pathname.startsWith(item.href);
