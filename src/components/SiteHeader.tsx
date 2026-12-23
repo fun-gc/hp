@@ -63,15 +63,12 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
         </Link>
         <button
           type="button"
-          className="-mr-2 flex h-11 items-center gap-3 px-2 lg:hidden"
+          className="-mr-2.5 flex h-11 items-center px-2.5 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "メニューを閉じる" : "メニューを開く"}
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="whitespace-nowrap text-sm font-bold max-[359px]:hidden" aria-hidden="true">
-            {open ? "閉じる" : "メニュー"}
-          </span>
           <span className="relative block h-3 w-6" aria-hidden="true">
             <span className={`absolute left-0 h-0.5 w-6 bg-ink transition ${open ? "top-1.5 rotate-45" : "top-0"}`} />
             <span className={`absolute left-0 h-0.5 w-6 bg-ink transition ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
