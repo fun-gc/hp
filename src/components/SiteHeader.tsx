@@ -16,8 +16,9 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
-    // 背景は透かして後ろをぼかす。トップページでは、ヒーローの建物がこの下まで続いて見える
-    <header className="sticky top-0 z-40 border-b border-ink/70 bg-paper/70 backdrop-blur-md">
+    // 背景は透かして後ろをぼかす。トップページでは、ヒーローの建物がこの下まで続いて見える。
+    // ぼかしは header ではなく ::before に付ける。header に付けると、中のメニュー(#mobile-menu)のぼかしがページに効かなくなる
+    <header className="sticky top-0 z-40 border-b border-ink/70 before:absolute before:inset-0 before:-z-10 before:bg-paper/70 before:backdrop-blur-md">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href="/" className="logo-spin flex h-11 items-center gap-3" onClick={() => setOpen(false)}>
           <LogoMark className="size-8" />
@@ -79,10 +80,10 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
       {children}
 
       {open && (
-        // ページを押し下げず、上にかぶせて開く。後ろの文字と混ざらないよう地は透かさない。画面より長いときは中だけ送る
+        // ページを押し下げず、上にかぶせて開く。地はヘッダーと同じく透かしてぼかす。画面より長いときは中だけ送る
         <nav
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header))] overflow-y-auto overscroll-contain border-y border-ink/70 bg-paper lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header))] overflow-y-auto overscroll-contain border-y border-ink/70 bg-paper/70 backdrop-blur-md lg:hidden"
           aria-label="メインメニュー"
         >
           <ul className="wrap pb-4 pt-1">
