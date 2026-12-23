@@ -1,0 +1,21 @@
+{
+  "discordId": "1103558937485266964",
+  "name": "Kouhee",
+  "avatarUrl": "https://cdn.discordapp.com/avatars/1103558937485266964/f2787ff1bfc7191ef024511d0afd554c.png?size=256",
+  "roles": [
+    "programmer",
+    "artist",
+    "planner"
+  ],
+  "admissionYear": 2025,
+  "bio": "僕たちが作ったゲーム是非遊んで下さいm(__)m",
+  "favoriteGames": [
+    "妖怪ウォッチ",
+    "MARIO RUN",
+    "イナズマイレブン",
+    "R.E.P.O.",
+    "みんはや"
+  ],
+  "medals": [],
+  "public": true
+}
