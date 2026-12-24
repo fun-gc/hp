@@ -23,6 +23,29 @@ const MAX_PAGES = 10;
 const RECENT_DAYS = 60;
 const RECENT_MS = RECENT_DAYS * 24 * 60 * 60 * 1000;
 
+// 本文に貼られた Discord のイベント(サーバーのスケジュールイベント)へのリンク
+const EVENT_LINK = /discord(?:app)?\.(?:gg|com\/invite)\/[\w-]+\?(?:[^\s]*&)?event=(\d+)|discord(?:app)?\.com\/events\/(\d+)\/(\d+)/g;
+
+/** 本文から Discord のイベントへのリンクを探し、{ guildId, eventId } を返す。招待リンクのときはサーバーを guildId とみなす */
+export function scheduledEventLinks(content, guildId) {
+  return [...(content ?? "").matchAll(EVENT_LINK)].map((m) => (m[1] ? { guildId, eventId: m[1] } : { guildId: m[2], eventId: m[3] }));
+}
+
+/** Discord のイベントを、parsePost が読める「日時:」「場所:」の行にする */
+export function scheduledEventText(event) {
+  const jst = (iso) => {
+    const d = new Date(Date.parse(iso) + 9 * 60 * 60 * 1000);
+    return { date: `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`, time: d.toISOString().slice(11, 16) };
+  };
+  const start = jst(event.scheduled_start_time);
+  const end = event.scheduled_end_time ? jst(event.scheduled_end_time) : null;
+  // 同じ日に終わるときだけ終わりの時刻を付ける
+  const time = end && end.date === start.date ? `${start.time}〜${end.time}` : start.time;
+  // 3 は外部の場所。ボイスやステージのチャンネルで開くイベントは Discord にする
+  const place = event.entity_type === 3 ? event.entity_metadata?.location : "Discord";
+  return [`日時: ${start.date} ${time}`, place && `場所: ${place}`].filter(Boolean).join("\n");
+}
+
 /** ログ用に、投稿を「投稿日 → 読めた予定の日付」と、予定にならなかったときは本文の有無と画像の形で表す */
 function describePost(message, found) {
   const posted = new Date(Date.parse(message.timestamp) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -151,6 +174,22 @@ export async function syncDiscordEvents({ out = defaultOut, react = false, log =
     }
   }
 
+  // 本文から日時が読めない投稿は、Discord のイベントへのリンクがあれば、そのイベントの日時と場所を使う
+  async function fromScheduledEvent(message, guildId, threadName, tags) {
+    for (const link of scheduledEventLinks(message.content, guildId)) {
+      if (!link.guildId) continue;
+      const event = await discord(token, `/guilds/${link.guildId}/scheduled-events/${link.eventId}`).catch((err) => {
+        log(`[discord] Discord のイベントを読めませんでした: ${err.message}`);
+        return null;
+      });
+      // 4 は中止されたイベント
+      if (!event || event.status === 4) continue;
+      const found = parsePost({ content: `${scheduledEventText(event)}\n${message.content}`, postedAt: message.timestamp, threadName: threadName ?? event.name, tags });
+      if (found.length) return found;
+    }
+    return [];
+  }
+
   const seen = new Set();
   const events = [];
   // 最近の投稿が予定になったかを、本文を出さずに記録する(Actions のログは公開されるので、投稿日・読めた日付・画像の形だけ)
@@ -159,6 +198,7 @@ export async function syncDiscordEvents({ out = defaultOut, react = false, log =
     for (const { channelId, guildId, message, threadName, tags = [], archived, thread } of posts) {
       if (Date.parse(message.timestamp) < since) continue;
       let found = parsePost({ content: message.content ?? "", postedAt: message.timestamp, threadName, tags });
+      if (!found.length) found = await fromScheduledEvent(message, guildId, threadName, tags);
       if (!found.length) found = await fromFlyer(message, threadName, tags);
       if (Date.parse(message.timestamp) > Date.now() - RECENT_MS) recent.push(describePost(message, found));
       const host = found.length && message.author ? await hostOf(guildId, message.author) : undefined;
