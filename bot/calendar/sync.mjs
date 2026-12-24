@@ -182,7 +182,8 @@ export async function syncDiscordEvents({ out = defaultOut, react = false, log =
         log(`[discord] Discord のイベントを読めませんでした: ${err.message}`);
         return null;
       });
-      // 4 は中止されたイベント
+      // 終わったイベントは Discord から消えるので読めない。4 は中止されたイベント
+      if (!event) log("[discord] リンク先の Discord のイベントが見つかりませんでした(終わったか削除されたイベントは読めません)");
       if (!event || event.status === 4) continue;
       const found = parsePost({ content: `${scheduledEventText(event)}\n${message.content}`, postedAt: message.timestamp, threadName: threadName ?? event.name, tags });
       if (found.length) return found;
