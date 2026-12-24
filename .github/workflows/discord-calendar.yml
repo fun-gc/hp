@@ -31,7 +31,6 @@ jobs:
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID || secrets.DISCORD_CHANNEL_ID }}
-          FUNGC_DEBUG_CONTENT: "1"
         run: |
           if [ -z "$DISCORD_BOT_TOKEN" ] || [ -z "$DISCORD_CHANNEL_ID" ]; then
             echo "::notice::DISCORD_BOT_TOKEN か DISCORD_CHANNEL_ID が未設定なのでスキップしました"

@@ -28,7 +28,7 @@ function describePost(message, found) {
   const posted = new Date(Date.parse(message.timestamp) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
   if (found.length) return `  ${posted} 投稿 → ${[...new Set(found.map((e) => e.date))].join(", ")}`;
   const images = (message.attachments ?? []).map((a) => `${a.content_type ?? "?"} ${a.width ?? "?"}x${a.height ?? "?"}${looksLikeFlyer(a) ? "(チラシ)" : ""}`);
-  return `  ${posted} 投稿 → 予定なし(本文 ${message.content ? "あり" : "なし"}、添付 ${images.length ? images.join(" / ") : "なし"})${process.env.FUNGC_DEBUG_CONTENT ? `\n${JSON.stringify(message.content)}` : ""}`;
+  return `  ${posted} 投稿 → 予定なし(本文 ${message.content ? "あり" : "なし"}、添付 ${images.length ? images.join(" / ") : "なし"})`;
 }
 
 export const defaultOut = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../content/discord-events.json");
