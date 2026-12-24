@@ -20,6 +20,16 @@ const REACTION = encodeURIComponent("📅");
 // これより古い投稿は読まない
 const MAX_AGE_MS = 400 * 24 * 60 * 60 * 1000;
 const MAX_PAGES = 10;
+const RECENT_DAYS = 60;
+const RECENT_MS = RECENT_DAYS * 24 * 60 * 60 * 1000;
+
+/** ログ用に、投稿を「投稿日 → 読めた予定の日付」と、予定にならなかったときは本文の有無と画像の形で表す */
+function describePost(message, found) {
+  const posted = new Date(Date.parse(message.timestamp) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (found.length) return `  ${posted} 投稿 → ${[...new Set(found.map((e) => e.date))].join(", ")}`;
+  const images = (message.attachments ?? []).map((a) => `${a.content_type ?? "?"} ${a.width ?? "?"}x${a.height ?? "?"}${looksLikeFlyer(a) ? "(チラシ)" : ""}`);
+  return `  ${posted} 投稿 → 予定なし(本文 ${message.content ? "あり" : "なし"}、添付 ${images.length ? images.join(" / ") : "なし"})`;
+}
 
 export const defaultOut = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../content/discord-events.json");
 const membersDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../content/members");
@@ -143,11 +153,14 @@ export async function syncDiscordEvents({ out = defaultOut, react = false, log =
 
   const seen = new Set();
   const events = [];
+  // 最近の投稿が予定になったかを、本文を出さずに記録する(Actions のログは公開されるので、投稿日・読めた日付・画像の形だけ)
+  const recent = [];
   try {
     for (const { channelId, guildId, message, threadName, tags = [], archived, thread } of posts) {
       if (Date.parse(message.timestamp) < since) continue;
       let found = parsePost({ content: message.content ?? "", postedAt: message.timestamp, threadName, tags });
       if (!found.length) found = await fromFlyer(message, threadName, tags);
+      if (Date.parse(message.timestamp) > Date.now() - RECENT_MS) recent.push(describePost(message, found));
       const host = found.length && message.author ? await hostOf(guildId, message.author) : undefined;
       // フォーラムの投稿は、Discord に掲示するときにスレッドへのリンクを付けられるよう ID を残す
       const extra = { ...(host && { host }), ...(thread && { discordThreadId: channelId }) };
@@ -174,6 +187,7 @@ export async function syncDiscordEvents({ out = defaultOut, react = false, log =
   log(`[discord] ${posts.length} 件の投稿から ${events.length} 件の予定を読み込みました`);
   // Actions のログは公開されるので、本文や読み取った文字は出さず件数だけ出す
   if (flyerCount.read) log(`[discord] チラシ画像 ${flyerCount.read} 枚を読み、${flyerCount.found} 枚から予定を見つけました`);
+  if (recent.length) log(`[discord] 最近 ${RECENT_DAYS} 日の投稿:\n${recent.sort().join("\n")}`);
   const empty = posts.filter(({ message }) => !message.content && !message.attachments?.length).length;
   if (empty) {
     log(`[discord] 本文が空の投稿が ${empty} 件あります(Developer Portal の Message Content Intent が OFF だと本文が読めません)`);
