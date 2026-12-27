@@ -96,9 +96,12 @@ h3 {
 .night-copy {
   z-index: 2;
 }
-/* 下に線のない狭い画面のヒーローと見出しでは、ざらつきを下へ向かって消し、本文の地につなげる */
+/* 下に線のないヒーローと、狭い画面の見出しでは、ざらつきを下へ向かって消し、本文の地につなげる */
+.hero::after {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
 @media (max-width: 63.99rem) {
-  .hero::after,
   .page-head::after {
     -webkit-mask-image: linear-gradient(#000 70%, transparent);
     mask-image: linear-gradient(#000 70%, transparent);
@@ -179,11 +182,27 @@ h3 {
 }
 @media (min-width: 64rem) {
   /* 16:9 の 1 枚。背の低い画面では下が切れるので、見出しとボタンは上から 48cqw までに収める。
-     建物は下の端で切り落とし、細い線で締める */
+     下の端は線で区切らず、建物も弧の線もまとめて地の色へ溶かし、すぐ下の本文につなげる */
   .hero {
     aspect-ratio: 16 / 9;
     min-height: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 70%, transparent);
+  }
+  /* 溶かす面。溶け始めの境目が見えないように、ゆっくり濃くする */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 16cqw;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--color-paper) 10%, transparent) 20%,
+      color-mix(in srgb, var(--color-paper) 35%, transparent) 40%,
+      color-mix(in srgb, var(--color-paper) 70%, transparent) 62%,
+      color-mix(in srgb, var(--color-paper) 93%, transparent) 82%,
+      var(--color-paper) 96%
+    );
+    pointer-events: none;
+    z-index: 1;
   }
   .hero-photo,
   .play-layer {
@@ -361,6 +380,8 @@ h3 {
   transition: opacity 0.2s;
 }
 .mod-tag {
+  /* 下の端を溶かす面(.hero::before)より上に置き、下のほうの箱の札も薄れないようにする */
+  z-index: 2;
   transform: translate(-50%, -50%);
   pointer-events: none;
   white-space: nowrap;
