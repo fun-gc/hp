@@ -48,7 +48,7 @@ function LargeThumb({ work }: { work: Work }) {
 /* eslint-enable @next/next/no-img-element */
 
 /**
- * 16:9 の画面。動画のある作品は、画像を押すとその場で再生する(再生マークは出さない)。押すまで動画は読み込まない。
+ * 16:9 の画面。動画のある作品は、画像の右下の角に小さな札(VideoLabel)を付け、画像を押すとその場で再生する。押すまで動画は読み込まない。
  * 作品を切り替えて使うときは key を変えて、再生を止める。
  */
 export function Screen({ work, large = false, className = "" }: { work: Work; large?: boolean; className?: string }) {
@@ -69,11 +69,24 @@ export function Screen({ work, large = false, className = "" }: { work: Work; la
       ) : work.videoPath || work.youtubeId ? (
         <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 cursor-pointer" aria-label={`${work.title} の紹介動画を再生`}>
           {image}
+          <VideoLabel />
         </button>
       ) : (
         image
       )}
     </div>
+  );
+}
+
+/** 動画のある作品の、画像の角に付ける札。絵をなるべく隠さないよう小さくし、カーソルが乗ると PlayLink と同じ黄色に変わる */
+function VideoLabel() {
+  return (
+    <span className="absolute bottom-0 right-0 flex h-8 items-center gap-2 bg-ink pl-3 pr-3.5 text-[13px] font-bold text-white transition-colors group-hover:bg-fun-yellow group-hover:text-on-yellow group-focus-visible:bg-fun-yellow group-focus-visible:text-on-yellow lg:h-9 lg:text-sm">
+      <svg viewBox="0 0 10 12" className="h-2.5" aria-hidden="true">
+        <path d="M0 0l10 6-10 6z" fill="currentColor" />
+      </svg>
+      動画
+    </span>
   );
 }
 
