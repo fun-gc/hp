@@ -96,15 +96,31 @@ h3 {
 .night-copy {
   z-index: 2;
 }
-/* 下に線のないヒーローと、狭い画面の見出しでは、ざらつきを下へ向かって消し、本文の地につなげる */
-.hero::after {
+/* ヒーローと各ページの見出しは、下の端を線で区切らず、本文の地へ溶かしてつなげる。まず、ざらつきを下へ向かって消す */
+.hero::after,
+.page-head::after {
   -webkit-mask-image: linear-gradient(#000 70%, transparent);
   mask-image: linear-gradient(#000 70%, transparent);
 }
-@media (max-width: 63.99rem) {
-  .page-head::after {
-    -webkit-mask-image: linear-gradient(#000 70%, transparent);
-    mask-image: linear-gradient(#000 70%, transparent);
+/* 広い画面では、写真も線もまとめて地の色で溶かす面を重ねる(狭い画面では、写真そのものを .fade-m と .page-photo で溶かしている)。
+   溶け始めの境目が見えないように、ゆっくり濃くする。高さは .hero と .page-head で決める */
+@media (min-width: 64rem) {
+  .hero::before,
+  .page-head::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--fade);
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--color-paper) 10%, transparent) 20%,
+      color-mix(in srgb, var(--color-paper) 35%, transparent) 40%,
+      color-mix(in srgb, var(--color-paper) 70%, transparent) 62%,
+      color-mix(in srgb, var(--color-paper) 93%, transparent) 82%,
+      var(--color-paper) 96%
+    );
+    pointer-events: none;
+    z-index: 1;
   }
 }
 @media print {
@@ -182,27 +198,11 @@ h3 {
 }
 @media (min-width: 64rem) {
   /* 16:9 の 1 枚。背の低い画面では下が切れるので、見出しとボタンは上から 48cqw までに収める。
-     下の端は線で区切らず、建物も弧の線もまとめて地の色へ溶かし、すぐ下の本文につなげる */
+     下の端は、建物も弧の線もまとめて地の色へ溶かす */
   .hero {
+    --fade: 16cqw;
     aspect-ratio: 16 / 9;
     min-height: 0;
-  }
-  /* 溶かす面。溶け始めの境目が見えないように、ゆっくり濃くする */
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 16cqw;
-    background: linear-gradient(
-      transparent,
-      color-mix(in srgb, var(--color-paper) 10%, transparent) 20%,
-      color-mix(in srgb, var(--color-paper) 35%, transparent) 40%,
-      color-mix(in srgb, var(--color-paper) 70%, transparent) 62%,
-      color-mix(in srgb, var(--color-paper) 93%, transparent) 82%,
-      var(--color-paper) 96%
-    );
-    pointer-events: none;
-    z-index: 1;
   }
   .hero-photo,
   .play-layer {
@@ -436,9 +436,9 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 }
 @media (min-width: 64rem) {
   .page-head {
+    --fade: 10cqw;
     aspect-ratio: 10 / 3;
     min-height: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 70%, transparent);
   }
   /* 写真の右端は建物の途中で切れているので、そこだけ霧に溶かす */
   .page-photo {
