@@ -413,7 +413,7 @@ export function PanelGame({ front }: { front: ReactNode }) {
       if (mine !== run) return;
       await move(-1);
       if (mine !== run) return;
-      // 写真を下に出して最後のコマを消し(0.3 秒)、そのあと文字と、カーソルに合わせた奥行きの動きが戻る
+      // 写真を下に出して最後のコマを消し(0.3 秒)、そのあと文字と、スクロールに合わせた奥行きの動きが戻る
       stage.dataset.play = "out";
       pose(0);
       await wait(700);

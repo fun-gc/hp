@@ -167,8 +167,8 @@ h3 {
   }
 }
 
-/* 奥行き。舞台の中の層(.depth)を、カーソルの位置とスクロールの進みに合わせて、層ごとに少しずつ違う量だけ動かす。
-   動かす量は、層の style に書いた --depth(カーソルへの効き方)と --drift(スクロールへの効き方)から StageMotion が計算して、
+/* 奥行き。舞台の中の層(.depth)を、スクロールの進みに合わせて、層ごとに少しずつ違う量だけ動かす。
+   動かす量は、層の style に書いた --drift(スクロールへの効き方)から StageMotion が計算して、
    translate に直接入れる。毎コマ変わる値を CSS 変数で渡すと、計算し直す範囲が広がって重くなるので使わない */
 
 /* トップのヒーロー(HomeHero)。狭い画面では、建物の写真の下を霧に溶かし、その下に見出しと本文を流す。
@@ -329,21 +329,18 @@ h3 {
       visibility 0s 0.35s;
   }
 }
-/* 遊んでいるあいだは、カーソルに合わせた奥行きの動きを止める(写真と連番がずれないように)。出入りはなめらかに */
+/* 遊んでいるあいだは、スクロールに合わせた奥行きの動きを止める。出入りはなめらかに */
 .hero[data-play] .depth {
   transition: translate 0.35s;
 }
-/* 帰りは、最後のコマが消えてから動かし始める(消えていくコマの下で、写真がずれないように) */
+/* 帰りは、最後のコマが消えてから動かし始める */
 .hero[data-play="out"] .depth {
   transition: translate 0.35s 0.3s;
 }
-/* 連番にも静止画にも黄色いフィルムを焼き込んであるので、連番が重なりきったら、写真と一緒に CSS のフィルムも外す
-   (.depth の transition を上書きするので、その後ろに書く) */
+/* 連番にも静止画にも黄色いフィルムを焼き込んであるので、連番が重なりきったら、写真と一緒に CSS のフィルムも外す */
 .hero[data-play="on"] :is(.hero-photo, .tint) {
   visibility: hidden;
-  transition:
-    visibility 0s 0.15s,
-    translate 0.35s;
+  transition: visibility 0s 0.15s;
 }
 /* StageMotion が style に入れた値より優先する */
 .hero:is([data-play="in"], [data-play="on"]) .depth {
