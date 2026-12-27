@@ -98,7 +98,7 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
   const stats: [string, number, string][] = [
     ["作品", works, "本"],
     ["メンバー", members, "人"],
-    ...(upcoming > 0 ? ([["これからの予定", upcoming, "件"]] as [string, number, string][]) : []),
+    ...(upcoming > 0 ? ([["予定", upcoming, "件"]] as [string, number, string][]) : []),
   ];
 
   return (
@@ -156,31 +156,27 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
       <div className="hero-copy play-out-lg">
         <h1 id="hero-title" className="font-extrabold text-ink">
           <span className="a-up block text-[5.4cqw] leading-tight lg:text-[1.75cqw]" style={d(600)}>
-            {site.university}の
+            {site.university}
           </span>
           <span className="a-up block whitespace-nowrap text-[9.5cqw] leading-tight tracking-[-0.02em] lg:text-[3.35cqw]" style={d(710)}>
             ゲーム制作サークル
           </span>
         </h1>
-        <p className="a-rise mt-4 max-w-md [word-break:auto-phrase] leading-relaxed text-ink-2 lg:mt-[1.3cqw] lg:max-w-none lg:text-[clamp(0.9rem,1.15cqw,1.25rem)]" style={d(900)}>
-          <span className="block">Unity の講座、ゲームの展示、チーム開発をしています。</span>
-          <span className="block">ふだんは Discord と学内で活動しています。</span>
-        </p>
-        <div className="a-rise mt-6 flex flex-wrap items-center gap-3 lg:mt-[1.8cqw]" style={d(1050)}>
+        <div className="a-rise mt-7 flex flex-wrap items-center gap-3 lg:mt-[2.4cqw]" style={d(900)}>
           {/* いちばん押してほしいボタンなので、ページでただ 1 つの黄色いボタンにする */}
           <Link href="/join/" className="sweep group flex items-center gap-3 px-7 py-3.5 text-lg font-extrabold lg:px-[1.7cqw] lg:py-[0.9cqw] lg:text-[clamp(0.95rem,1.25cqw,1.25rem)] text-ink [--sweep-from:var(--color-fun-yellow)] [--sweep-to:var(--color-ink)] hover:text-white">
             入部・見学はこちら
             <Arrow />
           </Link>
         </div>
-        <dl className="a-rise mt-6 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-ink-2 lg:mt-[1.6cqw] lg:text-[clamp(0.85rem,1.05cqw,1.125rem)] lg:max-xl:hidden" style={d(1200)}>
+        <dl className="a-rise mt-6 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-ink-2 lg:mt-[1.8cqw] lg:text-[clamp(0.85rem,1.05cqw,1.125rem)] lg:max-xl:hidden" style={d(1050)}>
           {stats.map(([label, n, unit], i) => (
             <div key={label} className="flex items-baseline gap-2">
               <dt>{label}</dt>
               <dd className="font-bold tabular-nums text-ink">
                 <span className="sr-only">{n}</span>
                 {/* 0 から数え上げる(数字は CSS の counter で出す) */}
-                <span aria-hidden="true" className="count" style={{ "--to": n, ...d(1250 + i * 120) } as Vars} />
+                <span aria-hidden="true" className="count" style={{ "--to": n, ...d(1100 + i * 120) } as Vars} />
                 {unit}
               </dd>
             </div>

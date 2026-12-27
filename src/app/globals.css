@@ -216,12 +216,12 @@ h3 {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  /* 右の欄。建物の右下の角(H07)から引き出した線の先から始め、右の端には余白を取る。
+  /* 右の欄。黄色い C の右から始め、右の端には余白を取る。上下は C と高さが合う位置に置く。
      幅 1280px より狭い画面では、数字の行(dl)を出さずに 16:9 に収める */
   .hero-copy {
     position: absolute;
     left: 64.5cqw;
-    top: 25cqw;
+    top: 27.5cqw;
     width: 30cqw;
     padding: 0;
   }
