@@ -84,7 +84,7 @@ tags: [アクション]
 
 - `month` は展示した月。同じ年の作品が新しい順に並びます。作品ページには年度(4 月始まり)が出て、1〜3 月の作品は前の年度に入ります(`month` がない作品は `year` の年度)。
 - `order` を付けると、同じイベントの中で小さい数字ほど先に並びます(付けない作品はその後ろにタイトル順)。
-- サムネイルは `thumbnail` に指定した画像・GIF(`public/works/` に置く)→ YouTube のサムネイルの順で使います。`youtubeId` か `videoPath` があれば、サムネイルを押すと動画が再生されます(両方あるときは `videoPath`)。
+- サムネイルは `thumbnail` に指定した画像・GIF(`public/works/` に置く)→ YouTube のサムネイルの順で使います。`youtubeId` か `videoPath` があれば、大きな画像の右下に「動画」の札が付き、画像を押すと再生されます(両方あるときは `videoPath`)。
 - MP4 を直接載せるときは、GitHub で `public/works/` に置き、`videoPath: /works/2026-my-game-pv.mp4` のように指定します。ファイル名に使えるのは半角の英小文字・数字・ハイフンだけです。Cloudflare Pages の上限は1ファイル25 MiBです。
 - トップページにも全部の作品がタイルで並びます。いちばん新しい作品は大きいタイルになります。
 - `month`・`event`・`order`・`playUrl`・`playLabel`・`youtubeId`・`videoPath`・`thumbnail`・`tags` は省略できます。
