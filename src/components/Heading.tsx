@@ -6,8 +6,8 @@ import { StageMotion } from "./Motion";
 import { Arrow, StackPhoto, type PhotoName } from "./Poster";
 
 // 奥行き(globals.css の .depth)。写真と、その手前に浮かせるページ名
-const BUILDING: Vars = { "--depth": 0.35, "--drift": 1.5 };
-const WORD: Vars = { "--depth": 0.9, "--drift": -1.5 };
+const BUILDING: Vars = { "--drift": 1.5 };
+const WORD: Vars = { "--drift": -1.5 };
 type Pt = [number, number];
 
 /**

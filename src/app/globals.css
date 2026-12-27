@@ -96,12 +96,33 @@ h3 {
 .night-copy {
   z-index: 2;
 }
-/* 下に線のない狭い画面のヒーローと見出しでは、ざらつきを下へ向かって消し、本文の地につなげる */
-@media (max-width: 63.99rem) {
-  .hero::after,
-  .page-head::after {
-    -webkit-mask-image: linear-gradient(#000 70%, transparent);
-    mask-image: linear-gradient(#000 70%, transparent);
+/* ヒーローと各ページの見出しは、下の端を線で区切らず、本文の地へ溶かしてつなげる。まず、ざらつきを下へ向かって消す。
+   夜の建物も、すぐ下のフッターへ同じようにつなげる */
+.hero::after,
+.page-head::after,
+.night::after {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+/* 広い画面では、写真も線もまとめて地の色で溶かす面を重ねる(狭い画面では、写真そのものを .fade-m と .page-photo で溶かしている)。
+   溶け始めの境目が見えないように、ゆっくり濃くする。高さは .hero と .page-head で決める */
+@media (min-width: 64rem) {
+  .hero::before,
+  .page-head::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--fade);
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--color-paper) 10%, transparent) 20%,
+      color-mix(in srgb, var(--color-paper) 35%, transparent) 40%,
+      color-mix(in srgb, var(--color-paper) 70%, transparent) 62%,
+      color-mix(in srgb, var(--color-paper) 93%, transparent) 82%,
+      var(--color-paper) 96%
+    );
+    pointer-events: none;
+    z-index: 1;
   }
 }
 @media print {
@@ -148,8 +169,8 @@ h3 {
   }
 }
 
-/* 奥行き。舞台の中の層(.depth)を、カーソルの位置とスクロールの進みに合わせて、層ごとに少しずつ違う量だけ動かす。
-   動かす量は、層の style に書いた --depth(カーソルへの効き方)と --drift(スクロールへの効き方)から StageMotion が計算して、
+/* 奥行き。舞台の中の層(.depth)を、スクロールの進みに合わせて、層ごとに少しずつ違う量だけ動かす。
+   動かす量は、層の style に書いた --drift(スクロールへの効き方)から StageMotion が計算して、
    translate に直接入れる。毎コマ変わる値を CSS 変数で渡すと、計算し直す範囲が広がって重くなるので使わない */
 
 /* トップのヒーロー(HomeHero)。狭い画面では、建物の写真の下を霧に溶かし、その下に見出しと本文を流す。
@@ -179,11 +200,11 @@ h3 {
 }
 @media (min-width: 64rem) {
   /* 16:9 の 1 枚。背の低い画面では下が切れるので、見出しとボタンは上から 48cqw までに収める。
-     建物は下の端で切り落とし、細い線で締める */
+     下の端は、建物も弧の線もまとめて地の色へ溶かす */
   .hero {
+    --fade: 16cqw;
     aspect-ratio: 16 / 9;
     min-height: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 70%, transparent);
   }
   .hero-photo,
   .play-layer {
@@ -310,21 +331,18 @@ h3 {
       visibility 0s 0.35s;
   }
 }
-/* 遊んでいるあいだは、カーソルに合わせた奥行きの動きを止める(写真と連番がずれないように)。出入りはなめらかに */
+/* 遊んでいるあいだは、スクロールに合わせた奥行きの動きを止める。出入りはなめらかに */
 .hero[data-play] .depth {
   transition: translate 0.35s;
 }
-/* 帰りは、最後のコマが消えてから動かし始める(消えていくコマの下で、写真がずれないように) */
+/* 帰りは、最後のコマが消えてから動かし始める */
 .hero[data-play="out"] .depth {
   transition: translate 0.35s 0.3s;
 }
-/* 連番にも静止画にも黄色いフィルムを焼き込んであるので、連番が重なりきったら、写真と一緒に CSS のフィルムも外す
-   (.depth の transition を上書きするので、その後ろに書く) */
+/* 連番にも静止画にも黄色いフィルムを焼き込んであるので、連番が重なりきったら、写真と一緒に CSS のフィルムも外す */
 .hero[data-play="on"] :is(.hero-photo, .tint) {
   visibility: hidden;
-  transition:
-    visibility 0s 0.15s,
-    translate 0.35s;
+  transition: visibility 0s 0.15s;
 }
 /* StageMotion が style に入れた値より優先する */
 .hero:is([data-play="in"], [data-play="on"]) .depth {
@@ -361,6 +379,8 @@ h3 {
   transition: opacity 0.2s;
 }
 .mod-tag {
+  /* 下の端を溶かす面(.hero::before)より上に置き、下のほうの箱の札も薄れないようにする */
+  z-index: 2;
   transform: translate(-50%, -50%);
   pointer-events: none;
   white-space: nowrap;
@@ -415,9 +435,9 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
 }
 @media (min-width: 64rem) {
   .page-head {
+    --fade: 10cqw;
     aspect-ratio: 10 / 3;
     min-height: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 70%, transparent);
   }
   /* 写真の右端は建物の途中で切れているので、そこだけ霧に溶かす */
   .page-photo {
@@ -443,7 +463,8 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   }
 }
 
-/* 夜の建物(トップの入部案内、/join/ のお問い合わせ)。ヒーローと同じカメラで、明かりだけが黄色く残る */
+/* 夜の建物(トップの入部案内、/join/ のお問い合わせ)。ヒーローと同じカメラで、明かりだけが黄色く残る。
+   地の色はいちばん下でフッターと同じ墨色になり、写真の下も溶かして、フッターと切れ目なくつなげる */
 .night {
   background: linear-gradient(#070d15, #101a25 70%, var(--color-ink));
 }
@@ -470,8 +491,10 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
     left: -12cqw;
     top: -13cqw;
     width: 110cqw;
-    -webkit-mask-image: none;
-    mask-image: none;
+    /* 舞台の下の端は、写真の上から 92% のところ。溶け始めの境目が見えないように、ゆっくり消す */
+    --fade-photo: linear-gradient(#000 66%, rgb(0 0 0 / 0.9) 71%, rgb(0 0 0 / 0.65) 76%, rgb(0 0 0 / 0.3) 82%, rgb(0 0 0 / 0.07) 87%, transparent 91%);
+    -webkit-mask-image: var(--fade-photo);
+    mask-image: var(--fade-photo);
   }
   .night-copy {
     position: absolute;

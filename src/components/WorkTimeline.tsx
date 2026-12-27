@@ -43,7 +43,8 @@ export function WorkTimeline({ works, className = "" }: { works: Work[]; classNa
 
   return (
     <div className={className}>
-      <nav aria-label="作品の年度" className="sticky top-(--header) z-20 -mx-5 overflow-x-auto border-b border-ink bg-paper px-5 sm:-mx-8 sm:px-8">
+      {/* 地はヘッダー(SiteHeader)と同じ半透明とぼかし。後ろを暗い画像が通っても読めるよう、選ばれていない年度も濃いめの色にする */}
+      <nav aria-label="作品の年度" className="sticky top-(--header) z-20 -mx-5 overflow-x-auto border-b border-ink/20 bg-paper/70 px-5 backdrop-blur-md sm:-mx-8 sm:px-8">
         <ul className="-ml-2 flex w-max items-center gap-1">
           {years.map((y) => {
             const on = y === current;
@@ -55,7 +56,7 @@ export function WorkTimeline({ works, className = "" }: { works: Work[]; classNa
                   aria-current={on || undefined}
                   aria-label={`${y}年度の作品へ移る`}
                   className={`flex h-13 cursor-pointer items-center px-2 font-extrabold tabular-nums transition-[font-size,color] duration-300 ${
-                    on ? "text-2xl text-ink" : "text-base text-muted"
+                    on ? "text-2xl text-ink" : "text-base text-ink-2"
                   }`}
                 >
                   {y}

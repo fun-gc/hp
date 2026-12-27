@@ -14,7 +14,8 @@ import { Arrow, FarShore, StackPhoto } from "./Poster";
 //
 // 動き(globals.css の「動き」):
 //   読み込むと、写真 → 黄色の大文字 → 線の順に、刷り重ねるように出る(a-*、--d は始まるまでのミリ秒)。
-//   .depth の付いた層は、カーソルとスクロールに合わせて少しずつ違う量だけ動き、重ねた紙のような奥行きが出る(StageMotion)。
+//   .depth の付いた層(函館山と大文字)は、スクロールに合わせて少しずつ違う量だけ動き、重ねた紙のような奥行きが出る(StageMotion)。
+//   建物と、その面に重ねるものは動かさない。
 
 /** 位置を CSS 変数で渡す(globals.css の .pin)。x, y は広い画面、mx, my は狭い画面。more で、動きの変数を足す */
 const at = (x: number, y: number, mx: number, my: number, more: Vars = {}): Vars => ({ "--x": x, "--y": y, "--mx": mx, "--my": my, ...more });
@@ -39,10 +40,9 @@ const FACE: Record<(typeof navItems)[number]["en"], Pt[]> = {
   JOIN: [[17.21, 53.05], [8.02, 47.08], [11.75, 40.21], [21.19, 45.22]],
 };
 
-// 層ごとの奥行き。--depth はカーソル、--drift はスクロールに対して動く量(舞台の幅を 100 とした単位)
-const FAR: Vars = { "--depth": -0.3, "--drift": 5 };
-const BUILDING: Vars = { "--depth": 0.4 };
-const LETTERS: Vars = { "--depth": 0.95, "--drift": -1.4 };
+// 層ごとの奥行き。--drift はスクロールに対して動く量(舞台の幅を 100 とした単位)
+const FAR: Vars = { "--drift": 5 };
+const LETTERS: Vars = { "--drift": -1.4 };
 
 // 黄色い大文字。建物の上から空へ、右下がりの一直線に並べる(左上の角が 1 本の直線に乗る。広い画面は F と C、狭い画面も F と C を結ぶ線)。
 // 文字は 5 つとも建物の手前に置き、箱が文字を隠すところは作らない(手前の箱の写真より上に描く)。
@@ -78,10 +78,10 @@ function ModuleLinks() {
               href={item.href}
               tabIndex={-1}
               data-mod={item.en}
-              className="mod-hit depth"
-              style={{ left: `${x0.toFixed(2)}cqw`, top: `${y0.toFixed(2)}cqw`, width: `${w.toFixed(2)}cqw`, height: `${h.toFixed(2)}cqw`, clipPath: `polygon(${clip})`, ...BUILDING }}
+              className="mod-hit"
+              style={{ left: `${x0.toFixed(2)}cqw`, top: `${y0.toFixed(2)}cqw`, width: `${w.toFixed(2)}cqw`, height: `${h.toFixed(2)}cqw`, clipPath: `polygon(${clip})` }}
             />
-            <span data-mod={item.en} className="mod-tag depth" style={{ left: `${cx.toFixed(2)}cqw`, top: `${cy.toFixed(2)}cqw`, ...BUILDING }}>
+            <span data-mod={item.en} className="mod-tag" style={{ left: `${cx.toFixed(2)}cqw`, top: `${cy.toFixed(2)}cqw` }}>
               {item.label} →
             </span>
           </div>
@@ -111,10 +111,10 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
       </div>
 
       {/* ---- 建物 ---- */}
-      <StackPhoto name="stack-day" narrow="stack-day-m" sizes="110vw" eager className="hero-photo fade-m depth a-build" style={BUILDING} />
+      <StackPhoto name="stack-day" narrow="stack-day-m" sizes="110vw" eager className="hero-photo fade-m a-build" />
 
       {/* ---- 手前の箱だけの写真、ミニゲームの画面と、その Play ボタン(press any button)---- */}
-      <PanelGame front={<StackPhoto name="stack-front" narrow="stack-front-m" sizes="110vw" eager className="hero-photo fade-m depth a-build pointer-events-none" style={BUILDING} />} />
+      <PanelGame front={<StackPhoto name="stack-front" narrow="stack-front-m" sizes="110vw" eager className="hero-photo fade-m a-build pointer-events-none" />} />
 
       {/* ---- 黄色い大文字。建物のどの箱よりも手前 ---- */}
       <div aria-hidden="true" className="play-out">
@@ -127,15 +127,14 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
 
       {/* 面に貼った黄色いフィルム(乗算)。手前の箱の写真より上に置く */}
       <svg
-        className="tint depth a-build pointer-events-none absolute left-0 top-0 hidden h-[56.25cqw] w-[100cqw] lg:block"
-        style={BUILDING}
+        className="tint a-build pointer-events-none absolute left-0 top-0 hidden h-[56.25cqw] w-[100cqw] lg:block"
         viewBox="0 0 100 56.25"
         preserveAspectRatio="xMinYMin slice"
         aria-hidden="true"
       >
         <polygon className="a-fade" style={d(950)} points={FACE.MEMBERS.map(desk).join(" ")} fill="var(--color-fun-yellow)" />
       </svg>
-      <svg className="tint fade-m depth a-build pointer-events-none absolute left-0 top-0 w-full lg:hidden" style={BUILDING} viewBox="0 0 100 126.8" aria-hidden="true">
+      <svg className="tint fade-m a-build pointer-events-none absolute left-0 top-0 w-full lg:hidden" viewBox="0 0 100 126.8" aria-hidden="true">
         <polygon className="a-fade" style={d(950)} points={FACE.MEMBERS.map(mob).join(" ")} fill="var(--color-fun-yellow)" />
       </svg>
 
@@ -143,8 +142,7 @@ export function HomeHero({ works, members, upcoming }: { works: number; members:
 
       {/* ---- 線(広い画面)。左下の大きな弧 ---- */}
       <svg
-        className="play-out depth pointer-events-none absolute left-0 top-0 hidden h-[56.25cqw] w-[100cqw] lg:block"
-        style={BUILDING}
+        className="play-out pointer-events-none absolute left-0 top-0 hidden h-[56.25cqw] w-[100cqw] lg:block"
         viewBox="0 0 100 56.25"
         preserveAspectRatio="xMinYMin slice"
         aria-hidden="true"
