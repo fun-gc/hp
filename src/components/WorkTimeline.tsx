@@ -44,7 +44,7 @@ export function WorkTimeline({ works, className = "" }: { works: Work[]; classNa
   return (
     <div className={className}>
       {/* 地はヘッダー(SiteHeader)と同じ半透明とぼかし。後ろを暗い画像が通っても読めるよう、選ばれていない年度も濃いめの色にする */}
-      <nav aria-label="作品の年度" className="sticky top-(--header) z-20 -mx-5 overflow-x-auto border-b border-ink/70 bg-paper/70 px-5 backdrop-blur-md sm:-mx-8 sm:px-8">
+      <nav aria-label="作品の年度" className="sticky top-(--header) z-20 -mx-5 overflow-x-auto border-b border-ink/20 bg-paper/70 px-5 backdrop-blur-md sm:-mx-8 sm:px-8">
         <ul className="-ml-2 flex w-max items-center gap-1">
           {years.map((y) => {
             const on = y === current;
