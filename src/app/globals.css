@@ -96,9 +96,11 @@ h3 {
 .night-copy {
   z-index: 2;
 }
-/* ヒーローと各ページの見出しは、下の端を線で区切らず、本文の地へ溶かしてつなげる。まず、ざらつきを下へ向かって消す */
+/* ヒーローと各ページの見出しは、下の端を線で区切らず、本文の地へ溶かしてつなげる。まず、ざらつきを下へ向かって消す。
+   夜の建物も、すぐ下のフッターへ同じようにつなげる */
 .hero::after,
-.page-head::after {
+.page-head::after,
+.night::after {
   -webkit-mask-image: linear-gradient(#000 70%, transparent);
   mask-image: linear-gradient(#000 70%, transparent);
 }
@@ -461,7 +463,8 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
   }
 }
 
-/* 夜の建物(トップの入部案内、/join/ のお問い合わせ)。ヒーローと同じカメラで、明かりだけが黄色く残る */
+/* 夜の建物(トップの入部案内、/join/ のお問い合わせ)。ヒーローと同じカメラで、明かりだけが黄色く残る。
+   地の色はいちばん下でフッターと同じ墨色になり、写真の下も溶かして、フッターと切れ目なくつなげる */
 .night {
   background: linear-gradient(#070d15, #101a25 70%, var(--color-ink));
 }
@@ -488,8 +491,10 @@ body:has([data-nav="JOIN"]:is(:hover, :focus-visible)) [data-mod="JOIN"] {
     left: -12cqw;
     top: -13cqw;
     width: 110cqw;
-    -webkit-mask-image: none;
-    mask-image: none;
+    /* 舞台の下の端は、写真の上から 92% のところ。溶け始めの境目が見えないように、ゆっくり消す */
+    --fade-photo: linear-gradient(#000 66%, rgb(0 0 0 / 0.9) 71%, rgb(0 0 0 / 0.65) 76%, rgb(0 0 0 / 0.3) 82%, rgb(0 0 0 / 0.07) 87%, transparent 91%);
+    -webkit-mask-image: var(--fade-photo);
+    mask-image: var(--fade-photo);
   }
   .night-copy {
     position: absolute;

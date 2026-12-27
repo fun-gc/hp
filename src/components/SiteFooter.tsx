@@ -5,7 +5,7 @@ import { LogoMark } from "./Logo";
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/15 bg-ink text-white">
+    <footer className="relative overflow-hidden bg-ink text-white">
       <div className="wrap relative grid gap-12 py-14 lg:grid-cols-[1fr_auto]">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
